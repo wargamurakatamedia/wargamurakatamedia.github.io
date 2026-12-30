@@ -20,7 +20,7 @@
       line-height: 1.5;
     }
 
-    /* 1. HEADER ATAS (Tinggi Biru Dikunci, Logo Di-zoom Tanpa Bikin Header Melar) */
+    /* 1. HEADER ATAS */
     .top-header {
       background: linear-gradient(135deg, #004e92 0%, #0077c8 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -45,10 +45,9 @@
       text-decoration: none;
     }
     .brand img {
-      height: 40px;
+      height: 55px;
       width: auto;
       object-fit: contain;
-      /* Ubah angka 1.8 di bawah ini jika ingin logo lebih besar (misal 2.0) atau lebih kecil (misal 1.5) */
       transform: scale(1.8);
       transform-origin: left center;
     }
@@ -76,7 +75,7 @@
       transform: translateY(-2px);
     }
 
-    /* 2. MENU NAVIGASI UTAMA */
+    /* 2. MENU NAVIGASI & DROPDOWN KABUPATEN */
     nav {
       background-color: #0077c8;
       border-bottom: 3px solid #f5b800;
@@ -91,7 +90,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      overflow-x: auto;
+      flex-wrap: wrap;
     }
     nav a {
       color: #ffffff;
@@ -102,10 +101,38 @@
       white-space: nowrap;
       cursor: pointer;
       transition: background 0.2s;
+      display: inline-block;
     }
     nav a:hover {
       background-color: #004e92;
       color: #f5b800;
+    }
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #004e92;
+      min-width: 210px;
+      max-height: 340px;
+      overflow-y: auto;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      border-top: 2px solid #f5b800;
+      border-radius: 0 0 8px 8px;
+      z-index: 200;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .dropdown-content a:last-child { border-bottom: none; }
+    .dropdown:hover .dropdown-content {
+      display: block;
     }
 
     /* WADAH KONTEN */
@@ -140,9 +167,7 @@
       white-space: nowrap;
       width: 100%;
     }
-    .breaking-text marquee {
-      font-weight: 600;
-    }
+    .breaking-text marquee { font-weight: 600; }
 
     /* 4. AREA HERO 3 KOLOM */
     .hero-grid {
@@ -151,8 +176,6 @@
       gap: 20px;
       margin-bottom: 34px;
     }
-
-    /* Kolom Kiri: WM CHOICES */
     .hero-choice {
       position: relative;
       border-radius: 10px;
@@ -177,10 +200,7 @@
       background: linear-gradient(to top, rgba(0,25,51,0.92) 0%, rgba(0,25,51,0.35) 55%, rgba(0,0,0,0.15) 100%);
       z-index: 1;
     }
-    .hero-choice > * {
-      position: relative;
-      z-index: 2;
-    }
+    .hero-choice > * { position: relative; z-index: 2; }
     .choice-badge {
       display: inline-block;
       background-color: #f5b800;
@@ -198,16 +218,8 @@
       line-height: 1.3;
       margin-bottom: 10px;
     }
-    .hero-choice p {
-      font-size: 13px;
-      color: #e5e7eb;
-      margin-bottom: 10px;
-    }
-    .hero-meta {
-      font-size: 12px;
-      color: #f5b800;
-      font-weight: 600;
-    }
+    .hero-choice p { font-size: 13px; color: #e5e7eb; margin-bottom: 10px; }
+    .hero-meta { font-size: 12px; color: #f5b800; font-weight: 600; }
 
     /* Kolom Tengah: WM TOP */
     .column-header {
@@ -233,11 +245,7 @@
       padding: 3px 10px;
       border-radius: 20px;
     }
-    .top-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .top-list { display: flex; flex-direction: column; gap: 14px; }
     .top-item {
       display: flex;
       gap: 12px;
@@ -249,9 +257,7 @@
       cursor: pointer;
       transition: transform 0.15s;
     }
-    .top-item:hover {
-      transform: translateX(3px);
-    }
+    .top-item:hover { transform: translateX(3px); }
     .top-thumb {
       width: 90px;
       height: 70px;
@@ -268,18 +274,8 @@
       font-weight: 800;
       text-align: center;
     }
-    .top-info .date {
-      font-size: 11px;
-      color: #6b7280;
-      display: block;
-      margin-bottom: 3px;
-    }
-    .top-info h4 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #111827;
-      line-height: 1.35;
-    }
+    .top-info .date { font-size: 11px; color: #6b7280; display: block; margin-bottom: 3px; }
+    .top-info h4 { font-size: 14px; font-weight: 700; color: #111827; line-height: 1.35; }
 
     /* Kolom Kanan: WM NEW */
     .wm-new-box {
@@ -300,30 +296,15 @@
       padding-bottom: 8px;
       border-bottom: 1px solid rgba(255,255,255,0.2);
     }
-    .wm-new-header h3 {
-      font-size: 17px;
-      font-weight: 800;
-      color: #f5b800;
-    }
+    .wm-new-header h3 { font-size: 17px; font-weight: 800; color: #f5b800; }
     .new-item {
       padding: 12px 0;
       border-bottom: 1px solid rgba(255,255,255,0.15);
       cursor: pointer;
     }
     .new-item:last-child { border-bottom: none; }
-    .new-item .date {
-      font-size: 11px;
-      color: #f5b800;
-      font-weight: 600;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .new-item h4 {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #ffffff;
-    }
+    .new-item .date { font-size: 11px; color: #f5b800; font-weight: 600; display: block; margin-bottom: 4px; }
+    .new-item h4 { font-size: 14px; font-weight: 700; line-height: 1.4; color: #ffffff; }
 
     /* 5. BAGIAN KATEGORI BAWAH */
     .category-section { margin-top: 28px; }
@@ -356,16 +337,10 @@
     }
     .news-card-body { padding: 15px; }
     .news-card-body .date { font-size: 11px; color: #6b7280; }
-    .news-card-body h4 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #004e92;
-      margin: 6px 0;
-      line-height: 1.4;
-    }
+    .news-card-body h4 { font-size: 15px; font-weight: 700; color: #004e92; margin: 6px 0; line-height: 1.4; }
     .news-card-body p { font-size: 13px; color: #4b5563; }
 
-    /* MODAL BACA ARTIKEL LENGKAP */
+    /* MODAL BACA ARTIKEL */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -402,19 +377,9 @@
       font-weight: bold;
       cursor: pointer;
     }
-    .modal-img {
-      width: 100%;
-      max-height: 380px;
-      object-fit: cover;
-      display: block;
-    }
+    .modal-img { width: 100%; max-height: 380px; object-fit: cover; display: block; }
     .modal-body { padding: 26px; }
-    .modal-body h2 {
-      color: #004e92;
-      font-size: 24px;
-      margin: 10px 0;
-      line-height: 1.3;
-    }
+    .modal-body h2 { color: #004e92; font-size: 24px; margin: 10px 0; line-height: 1.3; }
     .modal-body .meta {
       font-size: 13px;
       color: #6b7280;
@@ -422,13 +387,7 @@
       padding-bottom: 12px;
       border-bottom: 1px solid #e5e7eb;
     }
-    /* TOMBOL BAGIKAN */
-    .share-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
+    .share-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
     .btn-share {
       border: none;
       padding: 8px 14px;
@@ -446,15 +405,8 @@
     .btn-wa:hover { background-color: #15803d; }
     .btn-copy { background-color: #0077c8; }
     .btn-copy:hover { background-color: #004e92; }
+    .modal-text { font-size: 15px; line-height: 1.75; color: #1f2937; white-space: pre-wrap; }
 
-    .modal-text {
-      font-size: 15px;
-      line-height: 1.75;
-      color: #1f2937;
-      white-space: pre-wrap;
-    }
-
-    /* FOOTER */
     footer {
       background-color: #002b52;
       color: #dbeafe;
@@ -500,27 +452,41 @@
   <nav>
     <div class="nav-inner">
       <a onclick="filterCategory('ALL')">Beranda</a>
-      <a onclick="filterCategory('Kalimantan Selatan')">Kalimantan Selatan</a>
+      <div class="dropdown">
+        <a onclick="filterCategory('Kalimantan Selatan')">Kalimantan Selatan ▾</a>
+        <div class="dropdown-content">
+          <a onclick="filterCategory('Kalimantan Selatan')">Semua Kalsel</a>
+          <a onclick="filterRegency('Hulu Sungai Tengah')">Hulu Sungai Tengah</a>
+          <a onclick="filterRegency('Hulu Sungai Selatan')">Hulu Sungai Selatan</a>
+          <a onclick="filterRegency('Hulu Sungai Utara')">Hulu Sungai Utara</a>
+          <a onclick="filterRegency('Balangan')">Balangan</a>
+          <a onclick="filterRegency('Tabalong')">Tabalong</a>
+          <a onclick="filterRegency('Tapin')">Tapin</a>
+          <a onclick="filterRegency('Banjar')">Banjar</a>
+          <a onclick="filterRegency('Barito Kuala')">Barito Kuala</a>
+          <a onclick="filterRegency('Tanah Laut')">Tanah Laut</a>
+          <a onclick="filterRegency('Tanah Bumbu')">Tanah Bumbu</a>
+          <a onclick="filterRegency('Kotabaru')">Kotabaru</a>
+          <a onclick="filterRegency('Kota Banjarmasin')">Kota Banjarmasin</a>
+          <a onclick="filterRegency('Kota Banjarbaru')">Kota Banjarbaru</a>
+        </div>
+      </div>
       <a onclick="filterCategory('Indonesia')">Indonesia</a>
       <a onclick="filterCategory('Dunia')">Dunia</a>
       <a onclick="filterCategory('Pemerintahan')">Pemerintahan</a>
+      <a onclick="filterCategory('Kepemudaan')">Kepemudaan</a>
       <a href="#profil">Profil</a>
     </div>
   </nav>
 
   <div class="container" id="beranda">
-
-    <!-- BREAKING NEWS -->
     <div class="breaking-bar">
       <div class="breaking-label">🔥 BREAKING</div>
       <div class="breaking-text">
-        <marquee scrollamount="5" id="breakingMarquee">
-          Memuat berita terbaru dari Warga Murakata Media...
-        </marquee>
+        <marquee scrollamount="5" id="breakingMarquee">Memuat berita terbaru dari Warga Murakata Media...</marquee>
       </div>
     </div>
 
-    <!-- AREA UTAMA 3 KOLOM -->
     <div class="hero-grid">
       <article class="hero-choice" id="heroChoice">
         <span class="choice-badge">WM CHOICES</span>
@@ -540,21 +506,17 @@
       </section>
 
       <aside class="wm-new-box">
-        <div class="wm-new-header">
-          <h3>WM NEW</h3>
-        </div>
+        <div class="wm-new-header"><h3>WM NEW</h3></div>
         <div id="wmNewList"></div>
       </aside>
     </div>
 
-    <!-- DAFTAR BERITA SEMUA / KATEGORI -->
     <section class="category-section" id="semua-berita">
       <div class="column-header">
         <h3 id="sectionHeading">SEMUA BERITA</h3>
       </div>
       <div class="news-grid" id="allNewsGrid"></div>
     </section>
-
   </div>
 
   <!-- MODAL BACA ARTIKEL -->
@@ -604,10 +566,7 @@
         if (!res.ok) throw new Error("Gagal mengakses API GitHub (Status " + res.status + ")");
         const files = await res.json();
         const jsonFiles = files.filter(f => f.name.endsWith(".json"));
-
-        if (jsonFiles.length === 0) {
-          throw new Error("Tidak ada file .json di folder berita.");
-        }
+        if (jsonFiles.length === 0) throw new Error("Tidak ada file .json di folder berita.");
 
         const articles = await Promise.all(
           jsonFiles.map(async f => {
@@ -637,18 +596,16 @@
 
     function renderPage(articles) {
       if (!articles.length) return;
-
       const marquee = document.getElementById("breakingMarquee");
-      if (marquee) {
-        marquee.innerHTML = articles.slice(0, 5).map(a => `• ${a.title}`).join(" &nbsp;&nbsp;&nbsp; ");
-      }
+      if (marquee) marquee.innerHTML = articles.slice(0, 5).map(a => `• ${a.title}`).join(" &nbsp;&nbsp;&nbsp; ");
 
       const main = articles[0];
       const hero = document.getElementById("heroChoice");
       const mainImg = fixImageUrl(main.image);
       if (mainImg) hero.style.backgroundImage = `url('${mainImg}')`;
+      const mainLabel = main.regency ? `${main.category} • ${main.regency}` : (main.category || "BERITA");
       hero.innerHTML = `
-        <span class="choice-badge">WM CHOICES • ${main.category || "BERITA"}</span>
+        <span class="choice-badge">WM CHOICES • ${mainLabel}</span>
         <div>
           <h2>${main.title}</h2>
           <p>${main.summary || ""}</p>
@@ -696,11 +653,12 @@
       grid.innerHTML = list.map(a => {
         const idx = allArticles.indexOf(a);
         const img = fixImageUrl(a.image);
+        const catText = a.regency ? `${a.category || "Kalsel"} • ${a.regency}` : (a.category || "Umum");
         return `
           <article class="news-card" onclick="openModalByIndex(${idx})">
             <div class="news-card-img" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WARGA MURAKATA')}</div>
             <div class="news-card-body">
-              <span class="date">${formatDate(a.date)} • ${a.category || "Umum"}</span>
+              <span class="date">${formatDate(a.date)} • ${catText}</span>
               <h4>${a.title}</h4>
               <p>${a.summary || ""}</p>
             </div>
@@ -721,6 +679,13 @@
       document.getElementById("semua-berita").scrollIntoView({ behavior: "smooth" });
     }
 
+    function filterRegency(reg) {
+      const heading = document.getElementById("sectionHeading");
+      heading.textContent = "KALIMANTAN SELATAN • " + reg.toUpperCase();
+      renderGrid(allArticles.filter(a => a.regency === reg));
+      document.getElementById("semua-berita").scrollIntoView({ behavior: "smooth" });
+    }
+
     function openModalByIndex(i) {
       if (allArticles[i]) openModal(allArticles[i]);
     }
@@ -738,7 +703,8 @@
       document.getElementById("btnShareWa").href = "https://wa.me/?text=" + waText;
       document.getElementById("btnCopyLink").textContent = "Salin Link Berita";
 
-      document.getElementById("modalCategory").textContent = a.category || "BERITA";
+      const badgeText = a.regency ? `${a.category || "Kalsel"} • ${a.regency}` : (a.category || "BERITA");
+      document.getElementById("modalCategory").textContent = badgeText;
       document.getElementById("modalTitle").textContent = a.title;
       document.getElementById("modalMeta").textContent = `${formatDate(a.date)} | ${a.author || "Redaksi Warga Murakata"}`;
       document.getElementById("modalText").textContent = a.body || a.summary || "";
