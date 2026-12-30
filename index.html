@@ -20,19 +20,23 @@
       line-height: 1.5;
     }
 
-    /* 1. HEADER ATAS (Biru khas Warga Murakata, Logo Saja Diperbesar) */
+    /* 1. HEADER ATAS (Tinggi Biru Dikunci, Logo Di-zoom Tanpa Bikin Header Melar) */
     .top-header {
       background: linear-gradient(135deg, #004e92 0%, #0077c8 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      height: 76px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
     }
     .header-inner {
       max-width: 1180px;
+      width: 100%;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 0 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 12px;
     }
     .brand {
@@ -41,9 +45,12 @@
       text-decoration: none;
     }
     .brand img {
-      height: 125px;
+      height: 55px;
       width: auto;
       object-fit: contain;
+      /* Ubah angka 1.8 di bawah ini jika ingin logo lebih besar (misal 2.0) atau lebih kecil (misal 1.5) */
+      transform: scale(1.8);
+      transform-origin: left center;
     }
     .header-social {
       display: flex;
@@ -462,7 +469,8 @@
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
       .hero-choice { min-height: 320px; }
-      .brand img { height: 70px; }
+      .top-header { height: 68px; }
+      .brand img { height: 48px; transform: scale(1.6); }
     }
   </style>
 </head>
