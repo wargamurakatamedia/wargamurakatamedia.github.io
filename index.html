@@ -6,6 +6,11 @@
   <title>Warga Murakata Media - Dari Bumi Murakata, Mengabarkan untuk Dunia</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
+  <meta property="og:title" content="Warga Murakata Media">
+  <meta property="og:description" content="Dari Bumi Murakata, Mengabarkan untuk Dunia">
+  <meta property="og:image" content="https://wargamurakatamedia.github.io/logo.png">
+  <meta property="og:url" content="https://wargamurakatamedia.github.io/">
+  <meta property="og:type" content="website">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -734,7 +739,8 @@
       if (url) { img.src = url; img.style.display = "block"; }
       else { img.style.display = "none"; }
 
-      currentShareUrl = window.location.origin + window.location.pathname + "?berita=" + encodeURIComponent(a.slug);
+      // Link khusus /share/ agar foto asli berita muncul di WhatsApp
+      currentShareUrl = window.location.origin + "/share/" + encodeURIComponent(a.slug) + ".html";
       window.history.replaceState(null, "", "?berita=" + encodeURIComponent(a.slug));
 
       const waText = encodeURIComponent(a.title + "\n\nBaca selengkapnya di Warga Murakata Media:\n" + currentShareUrl);
