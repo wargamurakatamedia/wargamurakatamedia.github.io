@@ -561,9 +561,13 @@
     async function loadNews() {
       try {
         const res = await fetch(REPO_API);
-        if (!res.ok) throw new Error("Folder berita belum terbaca");
+        if (!res.ok) throw new Error("Gagal membaca folder berita (Status: " + res.status + ")");
         const files = await res.json();
         const jsonFiles = files.filter(f => f.name.endsWith(".json"));
+
+        if (jsonFiles.length === 0) {
+          throw new Error("File berita ditemukan, tetapi bukan berformat .json.");
+        }
 
         const articles = await Promise.all(
           jsonFiles.map(async f => {
@@ -571,6 +575,23 @@
             return await r.json();
           })
         );
+
+        articles.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+        allArticles = articles;
+
+        renderPage(articles);
+      } catch (err) {
+        document.getElementById("breakingMarquee").textContent = "• Selamat datang di Warga Murakata Media — Dari Bumi Murakata, Mengabarkan untuk Dunia";
+        document.getElementById("heroChoice").innerHTML = `
+          <span class="choice-badge">WM CHOICES</span>
+          <div>
+            <h2>Kendala Memuat Berita</h2>
+            <p>${err.message}</p>
+            <div class="hero-meta">Warga Murakata Media</div>
+          </div>
+        `;
+      }
+    }
 
         articles.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
         allArticles = articles;
