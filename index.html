@@ -8,258 +8,556 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: #f4f7fa;
+      background-color: #f8f9fa;
       color: #1f2937;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
-    /* Header / Bagian Atas */
-    header {
-      background: linear-gradient(135deg, #0077c8 0%, #004e92 100%);
-      color: white;
-      padding: 28px 20px;
-      text-align: center;
-      border-bottom: 4px solid #f5b800;
+    /* 1. HEADER ATAS (Putih bersih dengan Logo di kiri & Sosmed di kanan) */
+    .top-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
     }
-    header h1 {
-      font-size: 32px;
-      letter-spacing: 0.5px;
-      font-weight: 800;
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    header p {
-      font-size: 15px;
-      opacity: 0.95;
-      margin-top: 6px;
-      font-style: italic;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-text h1 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #004e92;
+      line-height: 1.1;
+      letter-spacing: 0.3px;
+    }
+    .brand-text p {
+      font-size: 12px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+    .header-social {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-social a {
+      text-decoration: none;
+      color: #004e92;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1.5px solid #0077c8;
+      transition: all 0.2s;
+    }
+    .header-social a:hover {
+      background-color: #0077c8;
+      color: #ffffff;
     }
 
-    /* Menu Navigasi */
+    /* 2. MENU NAVIGASI UTAMA (Biru khas Warga Murakata) */
     nav {
-      background-color: #003d73;
-      padding: 12px 15px;
-      text-align: center;
+      background-color: #0077c8;
+      border-bottom: 3px solid #f5b800;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
     }
     nav a {
       color: #ffffff;
       text-decoration: none;
-      margin: 0 12px;
-      font-weight: 600;
       font-size: 14px;
-      display: inline-block;
-      padding: 4px 6px;
-      transition: color 0.2s;
+      font-weight: 700;
+      padding: 12px 14px;
+      white-space: nowrap;
+      transition: background 0.2s;
     }
     nav a:hover {
+      background-color: #004e92;
       color: #f5b800;
     }
 
-    /* Wadah Utama */
+    /* WADAH KONTEN */
     .container {
-      max-width: 1000px;
-      margin: 25px auto;
+      max-width: 1180px;
+      margin: 18px auto 30px;
       padding: 0 16px;
     }
 
-    /* Berita Utama */
-    .headline {
-      background: #ffffff;
-      padding: 26px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0, 61, 115, 0.08);
-      margin-bottom: 24px;
-      border-top: 5px solid #0077c8;
+    /* 3. BREAKING NEWS BAR */
+    .breaking-bar {
+      background-color: #111827;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      font-size: 13px;
     }
-    .badge {
-      display: inline-block;
-      background-color: #005baa;
+    .breaking-label {
+      background-color: #004e92;
       color: #f5b800;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 800;
+      padding: 9px 14px;
+      white-space: nowrap;
+      letter-spacing: 0.4px;
+    }
+    .breaking-text {
+      padding: 8px 14px;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+    }
+    .breaking-text marquee {
+      font-weight: 600;
+    }
+
+    /* 4. AREA HERO 3 KOLOM (Choices | Top | New) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1.35fr 1fr;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    /* Kolom Kiri: WM CHOICES (Foto Besar + Teks Putih di Atas) */
+    .hero-choice {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 410px;
+      background-color: #003d73;
+      background-image: linear-gradient(135deg, #0077c8, #003d73);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .hero-choice::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,25,51,0.92) 0%, rgba(0,25,51,0.35) 55%, rgba(0,0,0,0.15) 100%);
+      z-index: 1;
+    }
+    .hero-choice > * {
+      position: relative;
+      z-index: 2;
+    }
+    .choice-badge {
+      display: inline-block;
+      background-color: #f5b800;
+      color: #003d73;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
       border-radius: 4px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      width: fit-content;
     }
-    .hashtag {
-      font-size: 13px;
-      color: #0077c8;
-      font-weight: 600;
-      margin-left: 8px;
-    }
-    .headline h2 {
-      margin: 14px 0 8px;
-      font-size: 26px;
-      color: #004e92;
+    .hero-choice h2 {
+      font-size: 24px;
+      font-weight: 800;
       line-height: 1.3;
+      margin-bottom: 10px;
     }
-    .meta {
+    .hero-choice p {
       font-size: 13px;
-      color: #6b7280;
-      margin-bottom: 12px;
+      color: #e5e7eb;
+      margin-bottom: 10px;
     }
-    .headline p {
-      font-size: 15px;
-      color: #374151;
+    .hero-meta {
+      font-size: 12px;
+      color: #f5b800;
+      font-weight: 600;
     }
 
-    /* Judul Bagian */
-    .section-title {
-      font-size: 20px;
+    /* Kolom Tengah: WM TOP */
+    .column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #0077c8;
+    }
+    .column-header h3 {
+      font-size: 17px;
+      font-weight: 800;
       color: #004e92;
-      margin-bottom: 16px;
-      padding-bottom: 6px;
-      border-bottom: 3px solid #f5b800;
-      display: inline-block;
+      text-transform: uppercase;
+    }
+    .view-all {
+      font-size: 11px;
       font-weight: 700;
+      color: #004e92;
+      text-decoration: none;
+      border: 1.5px solid #0077c8;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .view-all:hover {
+      background-color: #0077c8;
+      color: #ffffff;
+    }
+    .top-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .top-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .top-thumb {
+      width: 90px;
+      height: 70px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #0077c8, #004e92);
+      flex-shrink: 0;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f5b800;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .top-info .date {
+      font-size: 11px;
+      color: #6b7280;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .top-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.35;
     }
 
-    /* Daftar Berita Lainnya */
+    /* Kolom Kanan: WM NEW (Kotak Warna Biru Tua Khas Warga Murakata) */
+    .wm-new-box {
+      background: linear-gradient(180deg, #004e92 0%, #003566 100%);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,61,115,0.18);
+      display: flex;
+      flex-direction: column;
+      border-top: 4px solid #f5b800;
+    }
+    .wm-new-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .wm-new-header h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f5b800;
+    }
+    .wm-new-header a {
+      color: #dbeafe;
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .new-item {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .new-item:last-child {
+      border-bottom: none;
+    }
+    .new-item .date {
+      font-size: 11px;
+      color: #f5b800;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .new-item h4 {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+    }
+
+    /* 5. BAGIAN KATEGORI BAWAH */
+    .category-section {
+      margin-top: 28px;
+    }
     .news-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
-    .card {
+    .news-card {
       background: #ffffff;
-      padding: 20px;
       border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      border-left: 4px solid #0077c8;
-      transition: transform 0.2s;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-bottom: 3px solid #0077c8;
     }
-    .card:hover {
-      transform: translateY(-3px);
+    .news-card-img {
+      height: 150px;
+      background: linear-gradient(135deg, #0077c8, #004e92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f5b800;
+      font-weight: 800;
+      font-size: 13px;
     }
-    .card h3 {
-      font-size: 17px;
+    .news-card-body {
+      padding: 15px;
+    }
+    .news-card-body .date {
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .news-card-body h4 {
+      font-size: 15px;
+      font-weight: 700;
       color: #004e92;
-      margin: 10px 0 8px;
+      margin: 6px 0;
       line-height: 1.4;
     }
-    .card p {
-      font-size: 14px;
+    .news-card-body p {
+      font-size: 13px;
       color: #4b5563;
     }
 
-    /* Bagian Profil & Sosial Media */
-    .about-box {
-      background: #e8f3fc;
-      border: 1px solid #cce3f6;
-      padding: 20px;
-      border-radius: 10px;
-      margin-top: 30px;
-      text-align: center;
-    }
-    .about-box h3 {
-      color: #004e92;
-      margin-bottom: 8px;
-    }
-    .social-links a {
-      display: inline-block;
-      margin: 8px 6px 0;
-      padding: 8px 16px;
-      background-color: #0077c8;
-      color: white;
-      text-decoration: none;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .social-links a:hover {
-      background-color: #004e92;
-    }
-
-    /* Footer / Bagian Bawah */
+    /* FOOTER */
     footer {
-      text-align: center;
-      padding: 22px 15px;
-      margin-top: 35px;
       background-color: #002b52;
       color: #dbeafe;
+      text-align: center;
+      padding: 24px 16px;
+      margin-top: 40px;
       font-size: 13px;
+      border-top: 4px solid #f5b800;
     }
     footer span {
       color: #f5b800;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    /* RESPONSIF DI HP */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-choice {
+        min-height: 320px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <img src="logo.png" alt="Logo Warga Murakata" style="height: 65px; margin-bottom: 10px;">
-    <h1>WARGA MURAKATA MEDIA</h1>
-    <p>"Dari Bumi Murakata, Mengabarkan untuk Dunia"</p>
-  </header>
-
-  <nav>
-    <a href="#beranda">Beranda</a>
-    <a href="#kalsel">Kalimantan Selatan</a>
-    <a href="#indonesia">Indonesia</a>
-    <a href="#dunia">Dunia</a>
-    <a href="#pemerintahan">Pemerintahan</a>
-    <a href="#profil">Profil</a>
-  </nav>
-
-  <div class="container" id="beranda">
-    <!-- BERITA UTAMA -->
-    <article class="headline">
-      <span class="badge">Kepemudaan</span>
-      <span class="hashtag">#HSTPunyaCerita</span>
-      <h2>60 Pelajar Ikuti Pelatihan Kepemimpinan PII di HST, Siapkan Generasi Muda Berkarakter</h2>
-      <div class="meta">22 Desember 2026 | Hulu Sungai Tengah | Redaksi Warga Murakata</div>
-      <p>Sebanyak 60 pelajar di Kabupaten Hulu Sungai Tengah mengikuti kegiatan pelatihan kepemimpinan guna mempersiapkan generasi muda yang berkarakter, berdaya saing, dan siap berkontribusi untuk kemajuan daerah.</p>
-    </article>
-
-    <!-- DAFTAR BERITA TERBARU -->
-    <div class="section-title">Berita Terbaru</div>
-    <div class="news-grid">
-      <article class="card" id="kalsel">
-        <span class="badge">Kalimantan Selatan</span>
-        <div class="meta" style="margin-top:8px;">30 Desember 2026 | Redaksi</div>
-        <h3>Judul Berita Kalimantan Selatan Ada Di Sini</h3>
-        <p>Ringkasan singkat berita seputar Hulu Sungai Tengah dan Kalimantan Selatan agar pembaca tertarik membaca informasi selengkapnya.</p>
-      </article>
-
-      <article class="card" id="pemerintahan">
-        <span class="badge">Pemerintahan</span>
-        <div class="meta" style="margin-top:8px;">30 Desember 2026 | Redaksi</div>
-        <h3>Judul Berita Pemerintahan & Layanan Publik</h3>
-        <p>Informasi terkini mengenai kebijakan daerah, kegiatan pemerintahan, dan layanan masyarakat di Bumi Murakata.</p>
-      </article>
-
-      <article class="card" id="indonesia">
-        <span class="badge">Indonesia</span>
-        <div class="meta" style="margin-top:8px;">29 Desember 2026 | Redaksi</div>
-        <h3>Judul Berita Nasional Pilihan</h3>
-        <p>Rangkuman peristiwa penting tingkat nasional yang dikemas secara ringkas, cepat, dan mudah dipahami.</p>
-      </article>
-
-      <article class="card" id="dunia">
-        <span class="badge">Dunia</span>
-        <div class="meta" style="margin-top:8px;">29 Desember 2026 | Redaksi</div>
-        <h3>Judul Berita Internasional Terkini</h3>
-        <p>Sorotan peristiwa global dari berbagai belahan dunia yang disajikan untuk menambah wawasan pembaca.</p>
-      </article>
-    </div>
-
-    <!-- PROFIL & SOSIAL MEDIA -->
-    <section class="about-box" id="profil">
-      <h3>Tentang Warga Murakata Media</h3>
-      <p>Portal berita independen dari Hulu Sungai Tengah, Kalimantan Selatan. Mengabarkan informasi lokal, nasional, hingga dunia.</p>
-      <div class="social-links">
-        <a href="https://instagram.com/wargamurakata" target="_blank">Instagram @wargamurakata</a>
+  <!-- HEADER ATAS -->
+  <div class="top-header">
+    <div class="header-inner">
+      <a href="#beranda" class="brand">
+        <img src="logo.png" alt="Logo Warga Murakata">
+        <div class="brand-text">
+          <h1>WARGA MURAKATA MEDIA</h1>
+          <p>Dari Bumi Murakata, Mengabarkan untuk Dunia</p>
+        </div>
+      </a>
+      <div class="header-social">
+        <a href="https://instagram.com/wargamurakata" target="_blank">Instagram</a>
         <a href="https://facebook.com" target="_blank">Facebook</a>
         <a href="https://tiktok.com/@wargamurakata" target="_blank">TikTok</a>
       </div>
-    </section>
+    </div>
   </div>
 
-  <footer>
+  <!-- MENU NAVIGASI -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#beranda">Beranda</a>
+      <a href="#kalsel">Kalimantan Selatan</a>
+      <a href="#indonesia">Indonesia</a>
+      <a href="#dunia">Dunia</a>
+      <a href="#pemerintahan">Pemerintahan</a>
+      <a href="#profil">Profil</a>
+    </div>
+  </nav>
+
+  <div class="container" id="beranda">
+
+    <!-- BREAKING NEWS -->
+    <div class="breaking-bar">
+      <div class="breaking-label">🔥 BREAKING</div>
+      <div class="breaking-text">
+        <marquee scrollamount="5">
+          • 60 Pelajar Ikuti Pelatihan Kepemimpinan PII di HST, Siapkan Generasi Muda Berkarakter &nbsp;&nbsp;&nbsp;
+          • Warga Murakata Media: Dari Bumi Murakata, Mengabarkan untuk Dunia &nbsp;&nbsp;&nbsp;
+          • Kirim informasi dan aduan warga melalui Instagram @wargamurakata
+        </marquee>
+      </div>
+    </div>
+
+    <!-- AREA UTAMA 3 KOLOM -->
+    <div class="hero-grid">
+      
+      <!-- KOLOM KIRI: WM CHOICES -->
+      <article class="hero-choice">
+        <span class="choice-badge">WM CHOICES • KEPEMUDAAN</span>
+        <div>
+          <h2>60 Pelajar Ikuti Pelatihan Kepemimpinan PII di HST, Siapkan Generasi Muda Berkarakter</h2>
+          <p>HULU SUNGAI TENGAH — Sebanyak 60 pelajar di Kabupaten Hulu Sungai Tengah mengikuti pelatihan kepemimpinan guna mencetak generasi muda berkarakter dan siap berkontribusi bagi daerah.</p>
+          <div class="hero-meta">by Redaksi Warga Murakata • 22/12/2026</div>
+        </div>
+      </article>
+
+      <!-- KOLOM TENGAH: WM TOP -->
+      <section>
+        <div class="column-header">
+          <h3>WM TOP</h3>
+          <a href="#kalsel" class="view-all">View All</a>
+        </div>
+        <div class="top-list">
+          <article class="top-item">
+            <div class="top-thumb">KALSEL</div>
+            <div class="top-info">
+              <span class="date">30/12/2026</span>
+              <h4>Judul Berita Populer Kalimantan Selatan Pertama</h4>
+            </div>
+          </article>
+          <article class="top-item">
+            <div class="top-thumb">PEMDA</div>
+            <div class="top-info">
+              <span class="date">29/12/2026</span>
+              <h4>Berita Pemerintahan dan Layanan Publik Terbaru di HST</h4>
+            </div>
+          </article>
+          <article class="top-item">
+            <div class="top-thumb">INDONESIA</div>
+            <div class="top-info">
+              <span class="date">28/12/2026</span>
+              <h4>Sorotan Berita Nasional Pilihan Redaksi Minggu Ini</h4>
+            </div>
+          </article>
+          <article class="top-item">
+            <div class="top-thumb">DUNIA</div>
+            <div class="top-info">
+              <span class="date">27/12/2026</span>
+              <h4>Rangkuman Peristiwa Internasional Terkini</h4>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN: WM NEW -->
+      <aside class="wm-new-box">
+        <div class="wm-new-header">
+          <h3>WM NEW</h3>
+          <a href="#indonesia">More &gt;</a>
+        </div>
+        <div class="new-item">
+          <span class="date">30/12/2026</span>
+          <h4>60 Pelajar Ikuti Pelatihan Kepemimpinan PII di HST, Siapkan Generasi Muda Berkarakter</h4>
+        </div>
+        <div class="new-item">
+          <span class="date">29/12/2026</span>
+          <h4>Informasi Terkini Pembangunan & Infrastruktur di Hulu Sungai Tengah</h4>
+        </div>
+        <div class="new-item">
+          <span class="date">28/12/2026</span>
+          <h4>Update Kegiatan Sosial dan Relawan Warga Murakata</h4>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- BAGIAN KATEGORI: KALIMANTAN SELATAN -->
+    <section class="category-section" id="kalsel">
+      <div class="column-header">
+        <h3>KALIMANTAN SELATAN</h3>
+        <a href="#kalsel" class="view-all">View All</a>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-card-img">FOTO BERITA KALSEL</div>
+          <div class="news-card-body">
+            <span class="date">30/12/2026 • Redaksi</span>
+            <h4>Judul Berita Kalimantan Selatan Pertama</h4>
+            <p>Ringkasan singkat berita seputar Hulu Sungai Tengah dan Kalimantan Selatan.</p>
+          </div>
+        </article>
+        <article class="news-card" id="pemerintahan">
+          <div class="news-card-img">FOTO PEMERINTAHAN</div>
+          <div class="news-card-body">
+            <span class="date">29/12/2026 • Pemerintahan</span>
+            <h4>Judul Berita Pemerintahan & Kebijakan Daerah</h4>
+            <p>Informasi resmi seputar kegiatan pemerintah dan pelayanan masyarakat.</p>
+          </div>
+        </article>
+        <article class="news-card" id="indonesia">
+          <div class="news-card-img">FOTO INDONESIA</div>
+          <div class="news-card-body">
+            <span class="date">28/12/2026 • Indonesia</span>
+            <h4>Judul Berita Nasional Pilihan</h4>
+            <p>Berita penting tingkat nasional yang dikemas cepat dan akurat.</p>
+          </div>
+        </article>
+        <article class="news-card" id="dunia">
+          <div class="news-card-img">FOTO DUNIA</div>
+          <div class="news-card-body">
+            <span class="date">27/12/2026 • Dunia</span>
+            <h4>Judul Berita Internasional Terkini</h4>
+            <p>Sorotan peristiwa global dari berbagai belahan dunia.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+  <footer id="profil">
     &copy; 2026 <span>Warga Murakata Media</span>. Dari Bumi Murakata, Mengabarkan untuk Dunia.
   </footer>
 
