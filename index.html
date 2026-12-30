@@ -13,7 +13,7 @@
       line-height: 1.5;
     }
 
-    /* 1. HEADER ATAS (Putih bersih dengan Logo di kiri & Sosmed di kanan) */
+    /* 1. HEADER ATAS */
     .top-header {
       background-color: #ffffff;
       border-bottom: 1px solid #e5e7eb;
@@ -35,7 +35,7 @@
       text-decoration: none;
     }
     .brand img {
-      height: 85px;
+      height: 75px;
       width: auto;
       object-fit: contain;
     }
@@ -71,7 +71,7 @@
       color: #ffffff;
     }
 
-    /* 2. MENU NAVIGASI UTAMA (Biru khas Warga Murakata) */
+    /* 2. MENU NAVIGASI UTAMA */
     nav {
       background-color: #0077c8;
       border-bottom: 3px solid #f5b800;
@@ -95,6 +95,7 @@
       font-weight: 700;
       padding: 12px 14px;
       white-space: nowrap;
+      cursor: pointer;
       transition: background 0.2s;
     }
     nav a:hover {
@@ -138,7 +139,7 @@
       font-weight: 600;
     }
 
-    /* 4. AREA HERO 3 KOLOM (Choices | Top | New) */
+    /* 4. AREA HERO 3 KOLOM */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.55fr 1.35fr 1fr;
@@ -146,7 +147,7 @@
       margin-bottom: 34px;
     }
 
-    /* Kolom Kiri: WM CHOICES (Foto Besar + Teks Putih di Atas) */
+    /* Kolom Kiri: WM CHOICES */
     .hero-choice {
       position: relative;
       border-radius: 10px;
@@ -162,6 +163,7 @@
       padding: 20px;
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer;
     }
     .hero-choice::before {
       content: "";
@@ -226,10 +228,6 @@
       padding: 3px 10px;
       border-radius: 20px;
     }
-    .view-all:hover {
-      background-color: #0077c8;
-      color: #ffffff;
-    }
     .top-list {
       display: flex;
       flex-direction: column;
@@ -243,6 +241,11 @@
       padding: 8px;
       border-radius: 8px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .top-item:hover {
+      transform: translateX(3px);
     }
     .top-thumb {
       width: 90px;
@@ -250,7 +253,8 @@
       border-radius: 6px;
       background: linear-gradient(135deg, #0077c8, #004e92);
       flex-shrink: 0;
-      object-fit: cover;
+      background-size: cover;
+      background-position: center;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -272,7 +276,7 @@
       line-height: 1.35;
     }
 
-    /* Kolom Kanan: WM NEW (Kotak Warna Biru Tua Khas Warga Murakata) */
+    /* Kolom Kanan: WM NEW */
     .wm-new-box {
       background: linear-gradient(180deg, #004e92 0%, #003566 100%);
       color: #ffffff;
@@ -296,19 +300,12 @@
       font-weight: 800;
       color: #f5b800;
     }
-    .wm-new-header a {
-      color: #dbeafe;
-      font-size: 12px;
-      text-decoration: none;
-      font-weight: 600;
-    }
     .new-item {
       padding: 12px 0;
       border-bottom: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
     }
-    .new-item:last-child {
-      border-bottom: none;
-    }
+    .new-item:last-child { border-bottom: none; }
     .new-item .date {
       font-size: 11px;
       color: #f5b800;
@@ -324,9 +321,7 @@
     }
 
     /* 5. BAGIAN KATEGORI BAWAH */
-    .category-section {
-      margin-top: 28px;
-    }
+    .category-section { margin-top: 28px; }
     .news-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -338,10 +333,15 @@
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       border-bottom: 3px solid #0077c8;
+      cursor: pointer;
+      transition: transform 0.2s;
     }
+    .news-card:hover { transform: translateY(-3px); }
     .news-card-img {
-      height: 150px;
+      height: 160px;
       background: linear-gradient(135deg, #0077c8, #004e92);
+      background-size: cover;
+      background-position: center;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -349,13 +349,8 @@
       font-weight: 800;
       font-size: 13px;
     }
-    .news-card-body {
-      padding: 15px;
-    }
-    .news-card-body .date {
-      font-size: 11px;
-      color: #6b7280;
-    }
+    .news-card-body { padding: 15px; }
+    .news-card-body .date { font-size: 11px; color: #6b7280; }
     .news-card-body h4 {
       font-size: 15px;
       font-weight: 700;
@@ -363,9 +358,70 @@
       margin: 6px 0;
       line-height: 1.4;
     }
-    .news-card-body p {
+    .news-card-body p { font-size: 13px; color: #4b5563; }
+
+    /* MODAL BACA ARTIKEL LENGKAP */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 999;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 16px;
+      overflow-y: auto;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content {
+      background: #ffffff;
+      max-width: 780px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+      margin-bottom: 30px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #004e92;
+      color: #ffffff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-body { padding: 26px; }
+    .modal-body h2 {
+      color: #004e92;
+      font-size: 24px;
+      margin: 10px 0;
+      line-height: 1.3;
+    }
+    .modal-body .meta {
       font-size: 13px;
-      color: #4b5563;
+      color: #6b7280;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .modal-text {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #1f2937;
+      white-space: pre-wrap;
     }
 
     /* FOOTER */
@@ -378,19 +434,11 @@
       font-size: 13px;
       border-top: 4px solid #f5b800;
     }
-    footer span {
-      color: #f5b800;
-      font-weight: 700;
-    }
+    footer span { color: #f5b800; font-weight: 700; }
 
-    /* RESPONSIF DI HP */
     @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-choice {
-        min-height: 320px;
-      }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-choice { min-height: 320px; }
     }
   </style>
 </head>
@@ -417,11 +465,11 @@
   <!-- MENU NAVIGASI -->
   <nav>
     <div class="nav-inner">
-      <a href="#beranda">Beranda</a>
-      <a href="#kalsel">Kalimantan Selatan</a>
-      <a href="#indonesia">Indonesia</a>
-      <a href="#dunia">Dunia</a>
-      <a href="#pemerintahan">Pemerintahan</a>
+      <a onclick="filterCategory('ALL')">Beranda</a>
+      <a onclick="filterCategory('Kalimantan Selatan')">Kalimantan Selatan</a>
+      <a onclick="filterCategory('Indonesia')">Indonesia</a>
+      <a onclick="filterCategory('Dunia')">Dunia</a>
+      <a onclick="filterCategory('Pemerintahan')">Pemerintahan</a>
       <a href="#profil">Profil</a>
     </div>
   </nav>
@@ -432,134 +480,184 @@
     <div class="breaking-bar">
       <div class="breaking-label">🔥 BREAKING</div>
       <div class="breaking-text">
-        <marquee scrollamount="5">
-          • 60 Pelajar Ikuti Pelatihan Kepemimpinan PII di HST, Siapkan Generasi Muda Berkarakter &nbsp;&nbsp;&nbsp;
-          • Warga Murakata Media: Dari Bumi Murakata, Mengabarkan untuk Dunia &nbsp;&nbsp;&nbsp;
-          • Kirim informasi dan aduan warga melalui Instagram @wargamurakata
+        <marquee scrollamount="5" id="breakingMarquee">
+          Memuat berita terbaru dari Warga Murakata Media...
         </marquee>
       </div>
     </div>
 
     <!-- AREA UTAMA 3 KOLOM -->
     <div class="hero-grid">
-      
-      <!-- KOLOM KIRI: WM CHOICES -->
-      <article class="hero-choice">
-        <span class="choice-badge">WM CHOICES • KEPEMUDAAN</span>
+      <article class="hero-choice" id="heroChoice">
+        <span class="choice-badge">WM CHOICES</span>
         <div>
-          <h2>60 Pelajar Ikuti Pelatihan Kepemimpinan PII di HST, Siapkan Generasi Muda Berkarakter</h2>
-          <p>HULU SUNGAI TENGAH — Sebanyak 60 pelajar di Kabupaten Hulu Sungai Tengah mengikuti pelatihan kepemimpinan guna mencetak generasi muda berkarakter dan siap berkontribusi bagi daerah.</p>
-          <div class="hero-meta">by Redaksi Warga Murakata • 22/12/2026</div>
+          <h2>Memuat Berita Utama...</h2>
+          <p>Sedang mengambil berita terbaru dari redaksi.</p>
+          <div class="hero-meta">Warga Murakata Media</div>
         </div>
       </article>
 
-      <!-- KOLOM TENGAH: WM TOP -->
       <section>
         <div class="column-header">
           <h3>WM TOP</h3>
-          <a href="#kalsel" class="view-all">View All</a>
+          <a href="#semua-berita" class="view-all">View All</a>
         </div>
-        <div class="top-list">
-          <article class="top-item">
-            <div class="top-thumb">KALSEL</div>
-            <div class="top-info">
-              <span class="date">30/12/2026</span>
-              <h4>Judul Berita Populer Kalimantan Selatan Pertama</h4>
-            </div>
-          </article>
-          <article class="top-item">
-            <div class="top-thumb">PEMDA</div>
-            <div class="top-info">
-              <span class="date">29/12/2026</span>
-              <h4>Berita Pemerintahan dan Layanan Publik Terbaru di HST</h4>
-            </div>
-          </article>
-          <article class="top-item">
-            <div class="top-thumb">INDONESIA</div>
-            <div class="top-info">
-              <span class="date">28/12/2026</span>
-              <h4>Sorotan Berita Nasional Pilihan Redaksi Minggu Ini</h4>
-            </div>
-          </article>
-          <article class="top-item">
-            <div class="top-thumb">DUNIA</div>
-            <div class="top-info">
-              <span class="date">27/12/2026</span>
-              <h4>Rangkuman Peristiwa Internasional Terkini</h4>
-            </div>
-          </article>
-        </div>
+        <div class="top-list" id="wmTopList"></div>
       </section>
 
-      <!-- KOLOM KANAN: WM NEW -->
       <aside class="wm-new-box">
         <div class="wm-new-header">
           <h3>WM NEW</h3>
-          <a href="#indonesia">More &gt;</a>
         </div>
-        <div class="new-item">
-          <span class="date">30/12/2026</span>
-          <h4>60 Pelajar Ikuti Pelatihan Kepemimpinan PII di HST, Siapkan Generasi Muda Berkarakter</h4>
-        </div>
-        <div class="new-item">
-          <span class="date">29/12/2026</span>
-          <h4>Informasi Terkini Pembangunan & Infrastruktur di Hulu Sungai Tengah</h4>
-        </div>
-        <div class="new-item">
-          <span class="date">28/12/2026</span>
-          <h4>Update Kegiatan Sosial dan Relawan Warga Murakata</h4>
-        </div>
+        <div id="wmNewList"></div>
       </aside>
-
     </div>
 
-    <!-- BAGIAN KATEGORI: KALIMANTAN SELATAN -->
-    <section class="category-section" id="kalsel">
+    <!-- DAFTAR BERITA SEMUA / KATEGORI -->
+    <section class="category-section" id="semua-berita">
       <div class="column-header">
-        <h3>KALIMANTAN SELATAN</h3>
-        <a href="#kalsel" class="view-all">View All</a>
+        <h3 id="sectionHeading">SEMUA BERITA</h3>
       </div>
-      <div class="news-grid">
-        <article class="news-card">
-          <div class="news-card-img">FOTO BERITA KALSEL</div>
-          <div class="news-card-body">
-            <span class="date">30/12/2026 • Redaksi</span>
-            <h4>Judul Berita Kalimantan Selatan Pertama</h4>
-            <p>Ringkasan singkat berita seputar Hulu Sungai Tengah dan Kalimantan Selatan.</p>
-          </div>
-        </article>
-        <article class="news-card" id="pemerintahan">
-          <div class="news-card-img">FOTO PEMERINTAHAN</div>
-          <div class="news-card-body">
-            <span class="date">29/12/2026 • Pemerintahan</span>
-            <h4>Judul Berita Pemerintahan & Kebijakan Daerah</h4>
-            <p>Informasi resmi seputar kegiatan pemerintah dan pelayanan masyarakat.</p>
-          </div>
-        </article>
-        <article class="news-card" id="indonesia">
-          <div class="news-card-img">FOTO INDONESIA</div>
-          <div class="news-card-body">
-            <span class="date">28/12/2026 • Indonesia</span>
-            <h4>Judul Berita Nasional Pilihan</h4>
-            <p>Berita penting tingkat nasional yang dikemas cepat dan akurat.</p>
-          </div>
-        </article>
-        <article class="news-card" id="dunia">
-          <div class="news-card-img">FOTO DUNIA</div>
-          <div class="news-card-body">
-            <span class="date">27/12/2026 • Dunia</span>
-            <h4>Judul Berita Internasional Terkini</h4>
-            <p>Sorotan peristiwa global dari berbagai belahan dunia.</p>
-          </div>
-        </article>
-      </div>
+      <div class="news-grid" id="allNewsGrid"></div>
     </section>
 
+  </div>
+
+  <!-- MODAL BACA ARTIKEL -->
+  <div class="modal-overlay" id="articleModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <img id="modalImg" class="modal-img" src="" alt="" style="display:none;">
+      <div class="modal-body">
+        <span class="choice-badge" id="modalCategory">KATEGORI</span>
+        <h2 id="modalTitle">Judul Berita</h2>
+        <div class="meta" id="modalMeta">Tanggal | Penulis</div>
+        <div class="modal-text" id="modalText"></div>
+      </div>
+    </div>
   </div>
 
   <footer id="profil">
     &copy; 2026 <span>Warga Murakata Media</span>. Dari Bumi Murakata, Mengabarkan untuk Dunia.
   </footer>
 
-</body>
-</html>
+  <script>
+    const REPO_API = "https://api.github.com/repos/wargamurakatamedia/wargamurakatamedia.github.io/contents/berita";
+    let allArticles = [];
+
+    function formatDate(dateStr) {
+      if (!dateStr) return "";
+      const d = new Date(dateStr);
+      if (isNaN(d)) return dateStr;
+      return d.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+
+    function fixImageUrl(imgPath) {
+      if (!imgPath) return "";
+      if (imgPath.startsWith("http")) return imgPath;
+      return imgPath.startsWith("/") ? imgPath.substring(1) : imgPath;
+    }
+
+    async function loadNews() {
+      try {
+        const res = await fetch(REPO_API);
+        if (!res.ok) throw new Error("Folder berita belum terbaca");
+        const files = await res.json();
+        const jsonFiles = files.filter(f => f.name.endsWith(".json"));
+
+        const articles = await Promise.all(
+          jsonFiles.map(async f => {
+            const r = await fetch(f.download_url);
+            return await r.json();
+          })
+        );
+
+        articles.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+        allArticles = articles;
+
+        renderPage(articles);
+      } catch (err) {
+        document.getElementById("breakingMarquee").textContent = "• Selamat datang di Warga Murakata Media — Dari Bumi Murakata, Mengabarkan untuk Dunia";
+        document.getElementById("allNewsGrid").innerHTML = "<p>Belum ada berita yang ditampilkan. Silakan tambah berita melalui halaman /admin.</p>";
+      }
+    }
+
+    function renderPage(articles) {
+      if (!articles.length) return;
+
+      // Breaking News Marquee
+      document.getElementById("breakingMarquee").innerHTML = articles.slice(0, 5)
+        .map(a => `• ${a.title}`).join(" &nbsp;&nbsp;&nbsp; ");
+
+      // Headline Utama (Berita paling baru)
+      const main = articles[0];
+      const hero = document.getElementById("heroChoice");
+      const mainImg = fixImageUrl(main.image);
+      if (mainImg) hero.style.backgroundImage = `url('${mainImg}')`;
+      hero.innerHTML = `
+        <span class="choice-badge">WM CHOICES • ${main.category || "BERITA"}</span>
+        <div>
+          <h2>${main.title}</h2>
+          <p>${main.summary || ""}</p>
+          <div class="hero-meta">by ${main.author || "Redaksi"} • ${formatDate(main.date)}</div>
+        </div>
+      `;
+      hero.onclick = () => openModal(main);
+
+      // WM TOP (maks 4 berita)
+      const topList = document.getElementById("wmTopList");
+      topList.innerHTML = articles.slice(0, 4).map((a, i) => {
+        const img = fixImageUrl(a.image);
+        return `
+          <article class="top-item" onclick="openModalByIndex(${i})">
+            <div class="top-thumb" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WM')}</div>
+            <div class="top-info">
+              <span class="date">${formatDate(a.date)}</span>
+              <h4>${a.title}</h4>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // WM NEW (maks 5 berita)
+      const newList = document.getElementById("wmNewList");
+      newList.innerHTML = articles.slice(0, 5).map((a, i) => `
+        <div class="new-item" onclick="openModalByIndex(${i})">
+          <span class="date">${formatDate(a.date)}</span>
+          <h4>${a.title}</h4>
+        </div>
+      `).join("");
+
+      renderGrid(articles);
+    }
+
+    function renderGrid(list) {
+      const grid = document.getElementById("allNewsGrid");
+      if (!list.length) {
+        grid.innerHTML = "<p>Belum ada berita pada kategori ini.</p>";
+        return;
+      }
+      grid.innerHTML = list.map(a => {
+        const idx = allArticles.indexOf(a);
+        const img = fixImageUrl(a.image);
+        return `
+          <article class="news-card" onclick="openModalByIndex(${idx})">
+            <div class="news-card-img" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WARGA MURAKATA')}</div>
+            <div class="news-card-body">
+              <span class="date">${formatDate(a.date)} • ${a.category || "Umum"}</span>
+              <h4>${a.title}</h4>
+              <p>${a.summary || ""}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterCategory(cat) {
+      const heading = document.getElementById("sectionHeading");
+      if (cat === "ALL") {
+        heading.textContent = "SEMUA BERITA";
+        renderGrid(allArticles);
+      } else {
+        heading.textContent = cat.toUpperCase();
+        renderGrid(allArticles.filter
