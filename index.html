@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Warga Murakata Media - Dari Bumi Murakata, Mengabarkan untuk Dunia</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -413,10 +415,35 @@
     .modal-body .meta {
       font-size: 13px;
       color: #6b7280;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid #e5e7eb;
     }
+    /* TOMBOL BAGIKAN */
+    .share-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .btn-share {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+    }
+    .btn-wa { background-color: #16a34a; }
+    .btn-wa:hover { background-color: #15803d; }
+    .btn-copy { background-color: #0077c8; }
+    .btn-copy:hover { background-color: #004e92; }
+
     .modal-text {
       font-size: 15px;
       line-height: 1.75;
@@ -532,6 +559,10 @@
         <span class="choice-badge" id="modalCategory">KATEGORI</span>
         <h2 id="modalTitle">Judul Berita</h2>
         <div class="meta" id="modalMeta">Tanggal | Penulis</div>
+        <div class="share-bar">
+          <a id="btnShareWa" class="btn-share btn-wa" href="#" target="_blank">Bagikan ke WhatsApp</a>
+          <button id="btnCopyLink" class="btn-share btn-copy" onclick="copyCurrentLink()">Salin Link Berita</button>
+        </div>
         <div class="modal-text" id="modalText"></div>
       </div>
     </div>
@@ -544,6 +575,7 @@
   <script>
     const REPO_API = "https://api.github.com/repos/wargamurakatamedia/wargamurakatamedia.github.io/contents/berita?t=" + Date.now();
     let allArticles = [];
+    let currentShareUrl = "";
 
     function formatDate(dateStr) {
       if (!dateStr) return "";
@@ -573,13 +605,23 @@
         const articles = await Promise.all(
           jsonFiles.map(async f => {
             const r = await fetch(f.download_url + "?t=" + Date.now());
-            return await r.json();
+            const data = await r.json();
+            data.slug = f.name.replace(".json", "");
+            return data;
           })
         );
 
         articles.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
         allArticles = articles;
         renderPage(articles);
+
+        // Cek jika pengunjung datang dari link berita tertentu (?berita=slug)
+        const params = new URLSearchParams(window.location.search);
+        const targetSlug = params.get("berita");
+        if (targetSlug) {
+          const found = allArticles.find(a => a.slug === targetSlug);
+          if (found) openModal(found);
+        }
       } catch (err) {
         if (hero) {
           hero.innerHTML = `<span class="choice-badge">ERROR</span><div><h2>Gagal Memuat Berita</h2><p>${err.message}</p></div>`;
@@ -683,6 +725,17 @@
       if (url) { img.src = url; img.style.display = "block"; }
       else { img.style.display = "none"; }
 
+      // Buat link unik & perbarui alamat di browser
+      currentShareUrl = window.location.origin + window.location.pathname + "?berita=" + encodeURIComponent(a.slug);
+      window.history.replaceState(null, "", "?berita=" + encodeURIComponent(a.slug));
+
+      // Atur tombol WhatsApp
+      const waText = encodeURIComponent(a.title + "\n\nBaca selengkapnya di Warga Murakata Media:\n" + currentShareUrl);
+      document.getElementById("btnShareWa").href = "https://wa.me/?text=" + waText;
+
+      // Reset teks tombol salin
+      document.getElementById("btnCopyLink").textContent = "Salin Link Berita";
+
       document.getElementById("modalCategory").textContent = a.category || "BERITA";
       document.getElementById("modalTitle").textContent = a.title;
       document.getElementById("modalMeta").textContent = `${formatDate(a.date)} | ${a.author || "Redaksi Warga Murakata"}`;
@@ -690,8 +743,18 @@
       document.getElementById("articleModal").classList.add("active");
     }
 
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(currentShareUrl).then(() => {
+        document.getElementById("btnCopyLink").textContent = "Link Tersalin!";
+        setTimeout(() => {
+          document.getElementById("btnCopyLink").textContent = "Salin Link Berita";
+        }, 2500);
+      });
+    }
+
     function closeModal() {
       document.getElementById("articleModal").classList.remove("active");
+      window.history.replaceState(null, "", window.location.pathname);
     }
 
     document.addEventListener("DOMContentLoaded", loadNews);
