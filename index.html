@@ -590,95 +590,12 @@
             <div class="hero-meta">Warga Murakata Media</div>
           </div>
         `;
-      }
-    }
-
-        articles.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-        allArticles = articles;
-
-        renderPage(articles);
-      } catch (err) {
-        document.getElementById("breakingMarquee").textContent = "• Selamat datang di Warga Murakata Media — Dari Bumi Murakata, Mengabarkan untuk Dunia";
-        document.getElementById("allNewsGrid").innerHTML = "<p>Belum ada berita yang ditampilkan. Silakan tambah berita melalui halaman /admin.</p>";
+        document.getElementById("allNewsGrid").innerHTML = "<p>Pesan: " + err.message + "</p>";
       }
     }
 
     function renderPage(articles) {
       if (!articles.length) return;
 
-      // Breaking News Marquee
       document.getElementById("breakingMarquee").innerHTML = articles.slice(0, 5)
-        .map(a => `• ${a.title}`).join(" &nbsp;&nbsp;&nbsp; ");
-
-      // Headline Utama (Berita paling baru)
-      const main = articles[0];
-      const hero = document.getElementById("heroChoice");
-      const mainImg = fixImageUrl(main.image);
-      if (mainImg) hero.style.backgroundImage = `url('${mainImg}')`;
-      hero.innerHTML = `
-        <span class="choice-badge">WM CHOICES • ${main.category || "BERITA"}</span>
-        <div>
-          <h2>${main.title}</h2>
-          <p>${main.summary || ""}</p>
-          <div class="hero-meta">by ${main.author || "Redaksi"} • ${formatDate(main.date)}</div>
-        </div>
-      `;
-      hero.onclick = () => openModal(main);
-
-      // WM TOP (maks 4 berita)
-      const topList = document.getElementById("wmTopList");
-      topList.innerHTML = articles.slice(0, 4).map((a, i) => {
-        const img = fixImageUrl(a.image);
-        return `
-          <article class="top-item" onclick="openModalByIndex(${i})">
-            <div class="top-thumb" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WM')}</div>
-            <div class="top-info">
-              <span class="date">${formatDate(a.date)}</span>
-              <h4>${a.title}</h4>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      // WM NEW (maks 5 berita)
-      const newList = document.getElementById("wmNewList");
-      newList.innerHTML = articles.slice(0, 5).map((a, i) => `
-        <div class="new-item" onclick="openModalByIndex(${i})">
-          <span class="date">${formatDate(a.date)}</span>
-          <h4>${a.title}</h4>
-        </div>
-      `).join("");
-
-      renderGrid(articles);
-    }
-
-    function renderGrid(list) {
-      const grid = document.getElementById("allNewsGrid");
-      if (!list.length) {
-        grid.innerHTML = "<p>Belum ada berita pada kategori ini.</p>";
-        return;
-      }
-      grid.innerHTML = list.map(a => {
-        const idx = allArticles.indexOf(a);
-        const img = fixImageUrl(a.image);
-        return `
-          <article class="news-card" onclick="openModalByIndex(${idx})">
-            <div class="news-card-img" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WARGA MURAKATA')}</div>
-            <div class="news-card-body">
-              <span class="date">${formatDate(a.date)} • ${a.category || "Umum"}</span>
-              <h4>${a.title}</h4>
-              <p>${a.summary || ""}</p>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function filterCategory(cat) {
-      const heading = document.getElementById("sectionHeading");
-      if (cat === "ALL") {
-        heading.textContent = "SEMUA BERITA";
-        renderGrid(allArticles);
-      } else {
-        heading.textContent = cat.toUpperCase();
-        renderGrid(allArticles.filter
+        .map(a => `• ${a.title}`).join(" &nbsp;&nbsp;&nbsp
