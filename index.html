@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Berita Online</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background-color: #f4f6f8; color: #222; line-height: 1.6; }
+    
+    /* Header / Bagian Atas */
+    header { background-color: #0b3c5d; color: white; padding: 20px; text-align: center; }
+    header h1 { font-size: 28px; letter-spacing: 1px; }
+    header p { font-size: 14px; opacity: 0.9; margin-top: 5px; }
+
+    /* Menu Navigasi */
+    nav { background-color: #d9534f; padding: 10px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; font-size: 14px; }
+    nav a:hover { text-decoration: underline; }
+
+    /* Wadah Utama */
+    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+
+    /* Berita Utama */
+    .headline { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .headline span { background: #d9534f; color: white; font-size: 12px; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+    .headline h2 { margin: 10px 0; font-size: 22px; color: #0b3c5d; }
+    .headline .meta { font-size: 12px; color: #666; margin-bottom: 10px; }
+
+    /* Daftar Berita Terbaru */
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+    .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    .card h3 { font-size: 16px; color: #0b3c5d; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: #444; }
+    .card .meta { font-size: 11px; color: #777; margin-bottom: 6px; }
+
+    /* Footer / Bagian Bawah */
+    footer { text-align: center; padding: 20px; margin-top: 30px; background: #222; color: #ccc; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NAMA PORTAL BERITA</h1>
+    <p>Cepat, Akurat, dan Terpercaya</p>
+  </header>
+
+  <nav>
+    <a href="#">Beranda</a>
+    <a href="#">Daerah</a>
+    <a href="#">Terkini</a>
+    <a href="#">Layanan Publik</a>
+    <a href="#">Kontak</a>
+  </nav>
+
+  <div class="container">
+    <!-- BERITA UTAMA -->
+    <article class="headline">
+      <span>BERITA UTAMA</span>
+      <h2>Selamat Datang di Portal Berita Online Pertama Kami</h2>
+      <div class="meta">30 Desember 2026 | Redaksi</div>
+      <p>Portal berita ini resmi diluncurkan untuk menyajikan informasi terkini, kegiatan masyarakat, dan berita daerah secara cepat dan mudah diakses langsung dari ponsel maupun komputer Anda.</p>
+    </article>
+
+    <!-- DAFTAR BERITA LAINNYA -->
+    <div class="news-grid">
+      <article class="card">
+        <div class="meta">30 Desember 2026 | Terkini</div>
+        <h3>Judul Berita Kedua Ada Di Sini</h3>
+        <p>Ringkasan singkat berita kedua agar pembaca tertarik untuk mengetahui informasi selengkapnya.</p>
+      </article>
+
+      <article class="card">
+        <div class="meta">29 Desember 2026 | Daerah</div>
+        <h3>Judul Berita Ketiga Ada Di Sini</h3>
+        <p>Ringkasan singkat berita ketiga. Nanti bagian ini bisa kita ganti dengan foto dan artikel lengkap.</p>
+      </article>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Nama Portal Berita. Hak Cipta Dilindungi.
+  </footer>
+
+</body>
+</html>
