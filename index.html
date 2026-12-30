@@ -542,7 +542,7 @@
   </footer>
 
   <script>
-    const REPO_API = "https://api.github.com/repos/wargamurakatamedia/wargamurakatamedia.github.io/contents/berita";
+    const REPO_API = "https://api.github.com/repos/wargamurakatamedia/wargamurakatamedia.github.io/contents/berita?t=" + Date.now();
     let allArticles = [];
 
     function formatDate(dateStr) {
@@ -559,43 +559,142 @@
     }
 
     async function loadNews() {
+      const hero = document.getElementById("heroChoice");
       try {
         const res = await fetch(REPO_API);
-        if (!res.ok) throw new Error("Gagal membaca folder berita (Status: " + res.status + ")");
+        if (!res.ok) throw new Error("Gagal mengakses API GitHub (Status " + res.status + ")");
         const files = await res.json();
         const jsonFiles = files.filter(f => f.name.endsWith(".json"));
 
         if (jsonFiles.length === 0) {
-          throw new Error("File berita ditemukan, tetapi bukan berformat .json.");
+          throw new Error("Tidak ada file .json di folder berita.");
         }
 
         const articles = await Promise.all(
           jsonFiles.map(async f => {
-            const r = await fetch(f.download_url);
+            const r = await fetch(f.download_url + "?t=" + Date.now());
             return await r.json();
           })
         );
 
         articles.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
         allArticles = articles;
-
         renderPage(articles);
       } catch (err) {
-        document.getElementById("breakingMarquee").textContent = "• Selamat datang di Warga Murakata Media — Dari Bumi Murakata, Mengabarkan untuk Dunia";
-        document.getElementById("heroChoice").innerHTML = `
-          <span class="choice-badge">WM CHOICES</span>
-          <div>
-            <h2>Kendala Memuat Berita</h2>
-            <p>${err.message}</p>
-            <div class="hero-meta">Warga Murakata Media</div>
-          </div>
-        `;
-        document.getElementById("allNewsGrid").innerHTML = "<p>Pesan: " + err.message + "</p>";
+        if (hero) {
+          hero.innerHTML = `<span class="choice-badge">ERROR</span><div><h2>Gagal Memuat Berita</h2><p>${err.message}</p></div>`;
+        }
       }
     }
 
     function renderPage(articles) {
       if (!articles.length) return;
 
-      document.getElementById("breakingMarquee").innerHTML = articles.slice(0, 5)
-        .map(a => `• ${a.title}`).join(" &nbsp;&nbsp;&nbsp
+      const marquee = document.getElementById("breakingMarquee");
+      if (marquee) {
+        marquee.innerHTML = articles.slice(0, 5).map(a => `• ${a.title}`).join(" &nbsp;&nbsp;&nbsp; ");
+      }
+
+      const main = articles[0];
+      const hero = document.getElementById("heroChoice");
+      const mainImg = fixImageUrl(main.image);
+      if (mainImg) hero.style.backgroundImage = `url('${mainImg}')`;
+      hero.innerHTML = `
+        <span class="choice-badge">WM CHOICES • ${main.category || "BERITA"}</span>
+        <div>
+          <h2>${main.title}</h2>
+          <p>${main.summary || ""}</p>
+          <div class="hero-meta">by ${main.author || "Redaksi"} • ${formatDate(main.date)}</div>
+        </div>
+      `;
+      hero.onclick = () => openModal(main);
+
+      const topList = document.getElementById("wmTopList");
+      if (topList) {
+        topList.innerHTML = articles.slice(0, 4).map((a, i) => {
+          const img = fixImageUrl(a.image);
+          return `
+            <article class="top-item" onclick="openModalByIndex(${i})">
+              <div class="top-thumb" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WM')}</div>
+              <div class="top-info">
+                <span class="date">${formatDate(a.date)}</span>
+                <h4>${a.title}</h4>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      const newList = document.getElementById("wmNewList");
+      if (newList) {
+        newList.innerHTML = articles.slice(0, 5).map((a, i) => `
+          <div class="new-item" onclick="openModalByIndex(${i})">
+            <span class="date">${formatDate(a.date)}</span>
+            <h4>${a.title}</h4>
+          </div>
+        `).join("");
+      }
+
+      renderGrid(articles);
+    }
+
+    function renderGrid(list) {
+      const grid = document.getElementById("allNewsGrid");
+      if (!grid) return;
+      if (!list.length) {
+        grid.innerHTML = "<p>Belum ada berita pada kategori ini.</p>";
+        return;
+      }
+      grid.innerHTML = list.map(a => {
+        const idx = allArticles.indexOf(a);
+        const img = fixImageUrl(a.image);
+        return `
+          <article class="news-card" onclick="openModalByIndex(${idx})">
+            <div class="news-card-img" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WARGA MURAKATA')}</div>
+            <div class="news-card-body">
+              <span class="date">${formatDate(a.date)} • ${a.category || "Umum"}</span>
+              <h4>${a.title}</h4>
+              <p>${a.summary || ""}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterCategory(cat) {
+      const heading = document.getElementById("sectionHeading");
+      if (cat === "ALL") {
+        heading.textContent = "SEMUA BERITA";
+        renderGrid(allArticles);
+      } else {
+        heading.textContent = cat.toUpperCase();
+        renderGrid(allArticles.filter(a => a.category === cat));
+      }
+      document.getElementById("semua-berita").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openModalByIndex(i) {
+      if (allArticles[i]) openModal(allArticles[i]);
+    }
+
+    function openModal(a) {
+      const img = document.getElementById("modalImg");
+      const url = fixImageUrl(a.image);
+      if (url) { img.src = url; img.style.display = "block"; }
+      else { img.style.display = "none"; }
+
+      document.getElementById("modalCategory").textContent = a.category || "BERITA";
+      document.getElementById("modalTitle").textContent = a.title;
+      document.getElementById("modalMeta").textContent = `${formatDate(a.date)} | ${a.author || "Redaksi Warga Murakata"}`;
+      document.getElementById("modalText").textContent = a.body || a.summary || "";
+      document.getElementById("articleModal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("articleModal").classList.remove("active");
+    }
+
+    document.addEventListener("DOMContentLoaded", loadNews);
+  </script>
+</body>
+</html>
