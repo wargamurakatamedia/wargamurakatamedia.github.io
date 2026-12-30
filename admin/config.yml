@@ -6,6 +6,16 @@ backend:
 media_folder: "images"
 public_folder: "/images"
 
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: jpeg
+          quality: 80
+          width: 1200
+          height: 800
+
 collections:
   - name: "berita"
     label: "Berita Warga Murakata"
@@ -25,6 +35,24 @@ collections:
           - "Dunia"
           - "Pemerintahan"
           - "Kepemudaan"
+      - label: "Kabupaten / Kota (Khusus Kalsel)"
+        name: "regency"
+        widget: "select"
+        required: false
+        options:
+          - "Hulu Sungai Tengah"
+          - "Hulu Sungai Selatan"
+          - "Hulu Sungai Utara"
+          - "Balangan"
+          - "Tabalong"
+          - "Tapin"
+          - "Banjar"
+          - "Barito Kuala"
+          - "Tanah Laut"
+          - "Tanah Bumbu"
+          - "Kotabaru"
+          - "Kota Banjarmasin"
+          - "Kota Banjarbaru"
       - { label: "Foto Utama", name: "image", widget: "image", required: false }
       - { label: "Ringkasan Singkat", name: "summary", widget: "text" }
       - { label: "Isi Berita Lengkap", name: "body", widget: "markdown" }
