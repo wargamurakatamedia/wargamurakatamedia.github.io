@@ -45,7 +45,7 @@
       text-decoration: none;
     }
     .brand img {
-      height: 45px;
+      height: 55px;
       width: auto;
       object-fit: contain;
       transform: scale(1.8);
@@ -340,7 +340,7 @@
     .news-card-body h4 { font-size: 15px; font-weight: 700; color: #004e92; margin: 6px 0; line-height: 1.4; }
     .news-card-body p { font-size: 13px; color: #4b5563; }
 
-    /* MODAL BACA ARTIKEL */
+    /* MODAL BACA ARTIKEL & PROFIL */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -380,6 +380,7 @@
     .modal-img { width: 100%; max-height: 380px; object-fit: cover; display: block; }
     .modal-body { padding: 26px; }
     .modal-body h2 { color: #004e92; font-size: 24px; margin: 10px 0; line-height: 1.3; }
+    .modal-body h3 { color: #004e92; font-size: 17px; margin: 18px 0 8px; }
     .modal-body .meta {
       font-size: 13px;
       color: #6b7280;
@@ -387,6 +388,8 @@
       padding-bottom: 12px;
       border-bottom: 1px solid #e5e7eb;
     }
+    .profile-list { margin-left: 20px; margin-bottom: 10px; font-size: 15px; line-height: 1.7; color: #1f2937; }
+    .profile-p { font-size: 15px; line-height: 1.7; color: #1f2937; margin-bottom: 12px; }
     .share-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
     .btn-share {
       border: none;
@@ -475,7 +478,7 @@
       <a onclick="filterCategory('Dunia')">Dunia</a>
       <a onclick="filterCategory('Pemerintahan')">Pemerintahan</a>
       <a onclick="filterCategory('Kepemudaan')">Kepemudaan</a>
-      <a href="#profil">Profil</a>
+      <a onclick="openProfileModal()">Profil</a>
     </div>
   </nav>
 
@@ -537,7 +540,50 @@
     </div>
   </div>
 
-  <footer id="profil">
+  <!-- MODAL PROFIL WARGA MURAKATA MEDIA -->
+  <div class="modal-overlay" id="profileModal" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+      <div class="modal-body">
+        <span class="choice-badge">TENTANG KAMI</span>
+        <h2>Profil Warga Murakata Media</h2>
+        <div class="meta">Dari Bumi Murakata, Mengabarkan untuk Dunia</div>
+
+        <p class="profile-p"><strong>Warga Murakata Media</strong> adalah media siber independen berbasis masyarakat yang lahir dari <strong>Bumi Murakata</strong> (Kabupaten Hulu Sungai Tengah, Kalimantan Selatan). Kami hadir sebagai ruang informasi digital yang cepat, akurat, berimbang, dan mudah diakses oleh seluruh lapisan masyarakat.</p>
+        <p class="profile-p">Saat ini, Warga Murakata Media dikelola secara independen oleh komunitas/warga (belum berbadan hukum PT dan belum terdaftar/terverifikasi di Dewan Pers). Meskipun demikian, dalam setiap proses penyajian berita, kami berkomitmen penuh untuk <strong>menjunjung tinggi etika jurnalistik, melakukan verifikasi fakta, dan menjaga akurasi informasi</strong>, sembari terus berbenah dan melangkah menuju <strong>media siber resmi yang berbadan hukum dan terverifikasi Dewan Pers</strong> di masa mendatang.</p>
+
+        <h3>Visi</h3>
+        <p class="profile-p">Menjadi media siber independen yang terpercaya, profesional, dan berdampak positif—mengangkat suara masyarakat Bumi Murakata dan Kalimantan Selatan ke tingkat nasional dan global.</p>
+
+        <h3>Misi</h3>
+        <ul class="profile-list">
+          <li>Menyajikan informasi yang faktual, aktual, berimbang, dan dapat dipertanggungjawabkan kepada publik.</li>
+          <li>Menjadi jembatan komunikasi yang konstruktif antara masyarakat, pemerintah, komunitas, dan generasi muda.</li>
+          <li>Mendorong literasi digital serta semangat partisipasi positif warga dalam pembangunan daerah.</li>
+          <li>Mempersiapkan tata kelola redaksi dan kelembagaan yang matang menuju media siber resmi dan terverifikasi.</li>
+        </ul>
+
+        <h3>Fokus Rubrik &amp; Liputan</h3>
+        <ul class="profile-list">
+          <li><strong>Kalimantan Selatan:</strong> Liputan dari 13 kabupaten/kota di Kalimantan Selatan, dengan perhatian khusus pada dinamika Hulu Sungai Tengah (Barabai) dan sekitarnya.</li>
+          <li><strong>Pemerintahan:</strong> Informasi kebijakan publik, layanan masyarakat, dan pembangunan daerah.</li>
+          <li><strong>Kepemudaan:</strong> Ruang apresiasi bagi karya, inovasi, dan gerakan positif generasi muda.</li>
+          <li><strong>Indonesia &amp; Dunia:</strong> Rangkuman isu nasional dan internasional pilihan yang relevan bagi pembaca.</li>
+        </ul>
+
+        <h3>Hak Jawab, Koreksi &amp; Kerja Sama</h3>
+        <p class="profile-p">Kami terbuka terhadap kritik, saran, permohonan koreksi berita, maupun rilis informasi dari masyarakat dan instansi. Silakan hubungi tim pengelola melalui pesan langsung di saluran resmi kami:</p>
+        <ul class="profile-list">
+          <li><strong>Website:</strong> wargamurakatamedia.github.io</li>
+          <li><strong>Instagram:</strong> @wargamurakata</li>
+          <li><strong>TikTok:</strong> @wargamurakata</li>
+          <li><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1EMAXiUDPd/" target="_blank" style="color:#0077c8;font-weight:700;">Laman Resmi Warga Murakata Media</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
     &copy; 2026 <span>Warga Murakata Media</span>. Dari Bumi Murakata, Mengabarkan untuk Dunia.
   </footer>
 
@@ -723,6 +769,14 @@
     function closeModal() {
       document.getElementById("articleModal").classList.remove("active");
       window.history.replaceState(null, "", window.location.pathname);
+    }
+
+    function openProfileModal() {
+      document.getElementById("profileModal").classList.add("active");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.remove("active");
     }
 
     document.addEventListener("DOMContentLoaded", loadNews);
