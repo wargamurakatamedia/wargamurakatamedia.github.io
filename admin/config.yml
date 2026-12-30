@@ -1,0 +1,31 @@
+backend:
+  name: github
+  repo: wargamurakatamedia/wargamurakatamedia.github.io
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "berita"
+    label: "Berita Warga Murakata"
+    folder: "berita"
+    create: true
+    format: "json"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Judul Berita", name: "title", widget: "string" }
+      - { label: "Tanggal Terbit", name: "date", widget: "datetime" }
+      - label: "Kategori"
+        name: "category"
+        widget: "select"
+        options:
+          - "Kalimantan Selatan"
+          - "Indonesia"
+          - "Dunia"
+          - "Pemerintahan"
+          - "Kepemudaan"
+      - { label: "Foto Utama", name: "image", widget: "image", required: false }
+      - { label: "Ringkasan Singkat", name: "summary", widget: "text" }
+      - { label: "Isi Berita Lengkap", name: "body", widget: "markdown" }
+      - { label: "Penulis / Redaksi", name: "author", widget: "string", default: "Redaksi Warga Murakata" }
