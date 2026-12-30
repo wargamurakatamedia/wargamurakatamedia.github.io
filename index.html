@@ -15,15 +15,15 @@
       line-height: 1.5;
     }
 
-    /* 1. HEADER ATAS */
+    /* 1. HEADER ATAS (Biru khas Warga Murakata, Teks Putih) */
     .top-header {
-      background-color: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
+      background: linear-gradient(135deg, #004e92 0%, #0077c8 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
     .header-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 16px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -33,7 +33,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
     }
     .brand img {
@@ -44,14 +44,14 @@
     .brand-text h1 {
       font-size: 22px;
       font-weight: 900;
-      color: #004e92;
+      color: #ffffff;
       line-height: 1.1;
       letter-spacing: 0.3px;
     }
     .brand-text p {
       font-size: 12px;
-      color: #4b5563;
-      margin-top: 2px;
+      color: #e0f2fe;
+      margin-top: 3px;
     }
     .header-social {
       display: flex;
@@ -60,17 +60,21 @@
     }
     .header-social a {
       text-decoration: none;
-      color: #004e92;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 20px;
-      border: 1.5px solid #0077c8;
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s;
     }
     .header-social a:hover {
-      background-color: #0077c8;
-      color: #ffffff;
+      background-color: #f5b800;
+      border-color: #f5b800;
+      color: #003d73;
+      transform: translateY(-2px);
     }
 
     /* 2. MENU NAVIGASI UTAMA */
@@ -482,9 +486,15 @@
         </div>
       </a>
       <div class="header-social">
-        <a href="https://instagram.com/wargamurakata" target="_blank">Instagram</a>
-        <a href="https://facebook.com" target="_blank">Facebook</a>
-        <a href="https://tiktok.com/@wargamurakata" target="_blank">TikTok</a>
+        <a href="https://instagram.com/wargamurakata" target="_blank" title="Instagram" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" title="Facebook" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <a href="https://tiktok.com/@wargamurakata" target="_blank" title="TikTok" aria-label="TikTok">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
       </div>
     </div>
   </div>
@@ -615,7 +625,6 @@
         allArticles = articles;
         renderPage(articles);
 
-        // Cek jika pengunjung datang dari link berita tertentu (?berita=slug)
         const params = new URLSearchParams(window.location.search);
         const targetSlug = params.get("berita");
         if (targetSlug) {
@@ -725,15 +734,11 @@
       if (url) { img.src = url; img.style.display = "block"; }
       else { img.style.display = "none"; }
 
-      // Buat link unik & perbarui alamat di browser
       currentShareUrl = window.location.origin + window.location.pathname + "?berita=" + encodeURIComponent(a.slug);
       window.history.replaceState(null, "", "?berita=" + encodeURIComponent(a.slug));
 
-      // Atur tombol WhatsApp
       const waText = encodeURIComponent(a.title + "\n\nBaca selengkapnya di Warga Murakata Media:\n" + currentShareUrl);
       document.getElementById("btnShareWa").href = "https://wa.me/?text=" + waText;
-
-      // Reset teks tombol salin
       document.getElementById("btnCopyLink").textContent = "Salin Link Berita";
 
       document.getElementById("modalCategory").textContent = a.category || "BERITA";
