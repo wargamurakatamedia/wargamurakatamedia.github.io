@@ -4,12 +4,10 @@ const path = require('path');
 const beritaDir = path.join(__dirname, 'berita');
 const shareDir = path.join(__dirname, 'share');
 
-// Buat folder 'share' jika belum ada
 if (!fs.existsSync(shareDir)) {
   fs.mkdirSync(shareDir, { recursive: true });
 }
 
-// Baca semua file .json di folder 'berita'
 const files = fs.readdirSync(beritaDir).filter(f => f.endsWith('.json'));
 
 files.forEach(file => {
@@ -22,9 +20,13 @@ files.forEach(file => {
   
   let imgUrl = 'https://wargamurakatamedia.github.io/logo.png';
   if (data.image) {
-    imgUrl = data.image.startsWith('http')
-      ? data.image
-      : 'https://wargamurakatamedia.github.io/' + data.image.replace(/^\//, '');
+    if (data.image.startsWith('http')) {
+      imgUrl = data.image;
+    } else {
+      // Rapikan spasi atau karakter khusus di nama file foto agar terbaca WhatsApp
+      const cleanPath = data.image.replace(/^\//, '').split('/').map(encodeURIComponent).join('/');
+      imgUrl = 'https://wargamurakatamedia.github.io/' + cleanPath;
+    }
   }
 
   const targetUrl = `/?berita=${encodeURIComponent(slug)}`;
@@ -37,6 +39,9 @@ files.forEach(file => {
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${desc}" />
   <meta property="og:image" content="${imgUrl}" />
+  <meta property="og:image:secure_url" content="${imgUrl}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://wargamurakatamedia.github.io/share/${slug}.html" />
   <meta property="og:type" content="article" />
   <meta http-equiv="refresh" content="0; url=${targetUrl}" />
@@ -49,4 +54,4 @@ files.forEach(file => {
   fs.writeFileSync(path.join(shareDir, `${slug}.html`), html, 'utf8');
 });
 
-console.log(`Berhasil membuat ${files.length} halaman pratinjau WhatsApp di folder /share.`);
+console.log(`Berhasil memperbarui ${files.length} halaman pratinjau WhatsApp di folder /share.`);
