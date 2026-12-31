@@ -49,6 +49,7 @@
       display: flex;
       align-items: center;
       text-decoration: none;
+      cursor: pointer;
     }
     .brand img {
       height: 43px;
@@ -346,7 +347,87 @@
     .news-card-body h4 { font-size: 15px; font-weight: 700; color: #004e92; margin: 6px 0; line-height: 1.4; }
     .news-card-body p { font-size: 13px; color: #4b5563; }
 
-    /* MODAL BACA ARTIKEL & PROFIL */
+    /* 6. HALAMAN BACA BERITA PENUH (BUKAN POPUP) */
+    #articlePageView {
+      display: none;
+      max-width: 820px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #004e92;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: background 0.2s;
+    }
+    .btn-back:hover {
+      background-color: #0077c8;
+    }
+    .article-card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .article-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+    .article-img-caption {
+      font-size: 12px;
+      color: #6b7280;
+      background-color: #f1f5f9;
+      padding: 8px 16px;
+      font-style: italic;
+      border-bottom: 1px solid #e2e8f0;
+      display: none;
+    }
+    .article-body {
+      padding: 28px;
+    }
+    .article-body h2 {
+      color: #004e92;
+      font-size: 28px;
+      font-weight: 800;
+      margin: 12px 0;
+      line-height: 1.3;
+    }
+    .article-body .meta {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .article-text {
+      font-size: 16px;
+      line-height: 1.85;
+      color: #1f2937;
+      white-space: pre-wrap;
+    }
+
+    /* SARAN BERITA TERKAIT / SELANJUTNYA */
+    .related-section {
+      margin-top: 32px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    /* MODAL PROFIL */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -383,7 +464,6 @@
       font-weight: bold;
       cursor: pointer;
     }
-    .modal-img { width: 100%; max-height: 380px; object-fit: cover; display: block; }
     .modal-body { padding: 26px; }
     .modal-body h2 { color: #004e92; font-size: 24px; margin: 10px 0; line-height: 1.3; }
     .modal-body h3 { color: #004e92; font-size: 17px; margin: 18px 0 8px; }
@@ -396,10 +476,10 @@
     }
     .profile-list { margin-left: 20px; margin-bottom: 10px; font-size: 15px; line-height: 1.7; color: #1f2937; }
     .profile-p { font-size: 15px; line-height: 1.7; color: #1f2937; margin-bottom: 12px; }
-    .share-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .share-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
     .btn-share {
       border: none;
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: 700;
@@ -414,24 +494,58 @@
     .btn-wa:hover { background-color: #15803d; }
     .btn-copy { background-color: #0077c8; }
     .btn-copy:hover { background-color: #004e92; }
-    .modal-text { font-size: 15px; line-height: 1.75; color: #1f2937; white-space: pre-wrap; }
 
+    /* FOOTER + IKUTI KAMI */
     footer {
       background-color: #002b52;
       color: #dbeafe;
       text-align: center;
-      padding: 24px 16px;
+      padding: 28px 16px;
       margin-top: 40px;
       font-size: 13px;
       border-top: 4px solid #f5b800;
     }
-    footer span { color: #f5b800; font-weight: 700; }
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-social span {
+      color: #f5b800;
+      font-weight: 700;
+      font-size: 14px;
+      margin-right: 4px;
+    }
+    .footer-social a {
+      text-decoration: none;
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .footer-social a:hover {
+      background-color: #f5b800;
+      border-color: #f5b800;
+      color: #002b52;
+      transform: translateY(-2px);
+    }
+    footer .copyright span { color: #f5b800; font-weight: 700; }
 
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
       .hero-choice { min-height: 320px; }
       .top-header { height: 68px; }
       .brand img { height: 43px; transform: scale(1.6); }
+      .article-body { padding: 18px; }
+      .article-body h2 { font-size: 22px; }
     }
   </style>
 </head>
@@ -440,7 +554,7 @@
   <!-- HEADER ATAS -->
   <div class="top-header">
     <div class="header-inner">
-      <a href="#beranda" class="brand">
+      <a onclick="showHome('ALL')" class="brand">
         <img src="logo.png" alt="Logo Warga Murakata Media">
       </a>
       <div class="header-social">
@@ -460,35 +574,36 @@
   <!-- MENU NAVIGASI -->
   <nav>
     <div class="nav-inner">
-      <a onclick="filterCategory('ALL')">Beranda</a>
+      <a onclick="showHome('ALL')">Beranda</a>
       <div class="dropdown">
-        <a onclick="filterCategory('Kalimantan Selatan')">Kalimantan Selatan ▾</a>
+        <a onclick="showHome('Kalimantan Selatan')">Kalimantan Selatan ▾</a>
         <div class="dropdown-content">
-          <a onclick="filterCategory('Kalimantan Selatan')">Semua Kalsel</a>
-          <a onclick="filterRegency('Hulu Sungai Tengah')">Hulu Sungai Tengah</a>
-          <a onclick="filterRegency('Hulu Sungai Selatan')">Hulu Sungai Selatan</a>
-          <a onclick="filterRegency('Hulu Sungai Utara')">Hulu Sungai Utara</a>
-          <a onclick="filterRegency('Balangan')">Balangan</a>
-          <a onclick="filterRegency('Tabalong')">Tabalong</a>
-          <a onclick="filterRegency('Tapin')">Tapin</a>
-          <a onclick="filterRegency('Banjar')">Banjar</a>
-          <a onclick="filterRegency('Barito Kuala')">Barito Kuala</a>
-          <a onclick="filterRegency('Tanah Laut')">Tanah Laut</a>
-          <a onclick="filterRegency('Tanah Bumbu')">Tanah Bumbu</a>
-          <a onclick="filterRegency('Kotabaru')">Kotabaru</a>
-          <a onclick="filterRegency('Kota Banjarmasin')">Kota Banjarmasin</a>
-          <a onclick="filterRegency('Kota Banjarbaru')">Kota Banjarbaru</a>
+          <a onclick="showHome('Kalimantan Selatan')">Semua Kalsel</a>
+          <a onclick="showHomeRegency('Hulu Sungai Tengah')">Hulu Sungai Tengah</a>
+          <a onclick="showHomeRegency('Hulu Sungai Selatan')">Hulu Sungai Selatan</a>
+          <a onclick="showHomeRegency('Hulu Sungai Utara')">Hulu Sungai Utara</a>
+          <a onclick="showHomeRegency('Balangan')">Balangan</a>
+          <a onclick="showHomeRegency('Tabalong')">Tabalong</a>
+          <a onclick="showHomeRegency('Tapin')">Tapin</a>
+          <a onclick="showHomeRegency('Banjar')">Banjar</a>
+          <a onclick="showHomeRegency('Barito Kuala')">Barito Kuala</a>
+          <a onclick="showHomeRegency('Tanah Laut')">Tanah Laut</a>
+          <a onclick="showHomeRegency('Tanah Bumbu')">Tanah Bumbu</a>
+          <a onclick="showHomeRegency('Kotabaru')">Kotabaru</a>
+          <a onclick="showHomeRegency('Kota Banjarmasin')">Kota Banjarmasin</a>
+          <a onclick="showHomeRegency('Kota Banjarbaru')">Kota Banjarbaru</a>
         </div>
       </div>
-      <a onclick="filterCategory('Indonesia')">Indonesia</a>
-      <a onclick="filterCategory('Dunia')">Dunia</a>
-      <a onclick="filterCategory('Pemerintahan')">Pemerintahan</a>
-      <a onclick="filterCategory('Kepemudaan')">Kepemudaan</a>
+      <a onclick="showHome('Indonesia')">Indonesia</a>
+      <a onclick="showHome('Dunia')">Dunia</a>
+      <a onclick="showHome('Pemerintahan')">Pemerintahan</a>
+      <a onclick="showHome('Kepemudaan')">Kepemudaan</a>
       <a onclick="openProfileModal()">Profil</a>
     </div>
   </nav>
 
-  <div class="container" id="beranda">
+  <!-- HALAMAN BERANDA -->
+  <div class="container" id="homeView">
     <div class="breaking-bar">
       <div class="breaking-label">🔥 BREAKING</div>
       <div class="breaking-text">
@@ -528,22 +643,31 @@
     </section>
   </div>
 
-  <!-- MODAL BACA ARTIKEL -->
-  <div class="modal-overlay" id="articleModal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeModal()">&times;</button>
-      <img id="modalImg" class="modal-img" src="" alt="" style="display:none;">
-      <div class="modal-body">
-        <span class="choice-badge" id="modalCategory">KATEGORI</span>
-        <h2 id="modalTitle">Judul Berita</h2>
-        <div class="meta" id="modalMeta">Tanggal | Penulis</div>
+  <!-- HALAMAN BACA BERITA PENUH -->
+  <div id="articlePageView">
+    <button class="btn-back" onclick="showHome('ALL')">← Kembali ke Beranda</button>
+    <article class="article-card">
+      <img id="articleImg" class="article-img" src="" alt="" style="display:none;">
+      <div id="articleImgCaption" class="article-img-caption"></div>
+      <div class="article-body">
+        <span class="choice-badge" id="articleCategory">KATEGORI</span>
+        <h2 id="articleTitle">Judul Berita</h2>
+        <div class="meta" id="articleMeta">Tanggal | Penulis</div>
         <div class="share-bar">
           <a id="btnShareWa" class="btn-share btn-wa" href="#" target="_blank">Bagikan ke WhatsApp</a>
           <button id="btnCopyLink" class="btn-share btn-copy" onclick="copyCurrentLink()">Salin Link Berita</button>
         </div>
-        <div class="modal-text" id="modalText"></div>
+        <div class="article-text" id="articleText"></div>
       </div>
-    </div>
+    </article>
+
+    <!-- SARAN BERITA SELANJUTNYA / TERKAIT -->
+    <section class="related-section" id="relatedSection" style="display:none;">
+      <div class="column-header">
+        <h3>BERITA TERKAIT &amp; SELANJUTNYA</h3>
+      </div>
+      <div class="related-grid" id="relatedNewsGrid"></div>
+    </section>
   </div>
 
   <!-- MODAL PROFIL WARGA MURAKATA MEDIA -->
@@ -590,7 +714,21 @@
   </div>
 
   <footer>
-    &copy; 2026 <span>Warga Murakata Media</span>. Dari Bumi Murakata, Mengabarkan untuk Dunia.
+    <div class="footer-social">
+      <span>Ikuti Kami:</span>
+      <a href="https://instagram.com/wargamurakata" target="_blank" title="Instagram" aria-label="Instagram">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      </a>
+      <a href="https://www.facebook.com/share/1EMAXiUDPd/" target="_blank" title="Facebook" aria-label="Facebook">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+      </a>
+      <a href="https://tiktok.com/@wargamurakata" target="_blank" title="TikTok" aria-label="TikTok">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+    </div>
+    <div class="copyright">
+      &copy; 2026 <span>Warga Murakata Media</span>. Dari Bumi Murakata, Mengabarkan untuk Dunia.
+    </div>
   </footer>
 
   <script>
@@ -637,7 +775,7 @@
         const targetSlug = params.get("berita");
         if (targetSlug) {
           const found = allArticles.find(a => a.slug === targetSlug);
-          if (found) openModal(found);
+          if (found) openArticlePage(found);
         }
       } catch (err) {
         if (hero) {
@@ -664,14 +802,14 @@
           <div class="hero-meta">by ${main.author || "Redaksi"} • ${formatDate(main.date)}</div>
         </div>
       `;
-      hero.onclick = () => openModal(main);
+      hero.onclick = () => openArticlePage(main);
 
       const topList = document.getElementById("wmTopList");
       if (topList) {
         topList.innerHTML = articles.slice(0, 4).map((a, i) => {
           const img = fixImageUrl(a.image);
           return `
-            <article class="top-item" onclick="openModalByIndex(${i})">
+            <article class="top-item" onclick="openArticleByIndex(${i})">
               <div class="top-thumb" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WM')}</div>
               <div class="top-info">
                 <span class="date">${formatDate(a.date)}</span>
@@ -685,7 +823,7 @@
       const newList = document.getElementById("wmNewList");
       if (newList) {
         newList.innerHTML = articles.slice(0, 5).map((a, i) => `
-          <div class="new-item" onclick="openModalByIndex(${i})">
+          <div class="new-item" onclick="openArticleByIndex(${i})">
             <span class="date">${formatDate(a.date)}</span>
             <h4>${a.title}</h4>
           </div>
@@ -707,7 +845,7 @@
         const img = fixImageUrl(a.image);
         const catText = a.regency ? `${a.category || "Kalsel"} • ${a.regency}` : (a.category || "Umum");
         return `
-          <article class="news-card" onclick="openModalByIndex(${idx})">
+          <article class="news-card" onclick="openArticleByIndex(${idx})">
             <div class="news-card-img" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WARGA MURAKATA')}</div>
             <div class="news-card-body">
               <span class="date">${formatDate(a.date)} • ${catText}</span>
@@ -719,34 +857,92 @@
       }).join("");
     }
 
-    function filterCategory(cat) {
+    function renderRelatedNews(currentArticle) {
+      const section = document.getElementById("relatedSection");
+      const grid = document.getElementById("relatedNewsGrid");
+      if (!section || !grid) return;
+
+      const others = allArticles.filter(item => item.slug !== currentArticle.slug);
+      if (!others.length) {
+        section.style.display = "none";
+        return;
+      }
+
+      // Prioritaskan berita satu kabupaten/kota atau satu kategori
+      const sameRegency = currentArticle.regency ? others.filter(item => item.regency === currentArticle.regency) : [];
+      const sameCategory = others.filter(item => item.category === currentArticle.category && !sameRegency.includes(item));
+      const fallback = others.filter(item => !sameRegency.includes(item) && !sameCategory.includes(item));
+
+      const related = [...sameRegency, ...sameCategory, ...fallback].slice(0, 3);
+
+      grid.innerHTML = related.map(a => {
+        const idx = allArticles.indexOf(a);
+        const img = fixImageUrl(a.image);
+        const catText = a.regency ? `${a.category || "Kalsel"} • ${a.regency}` : (a.category || "Umum");
+        return `
+          <article class="news-card" onclick="openArticleByIndex(${idx})">
+            <div class="news-card-img" style="${img ? `background-image:url('${img}')` : ''}">${img ? '' : (a.category || 'WARGA MURAKATA')}</div>
+            <div class="news-card-body">
+              <span class="date">${formatDate(a.date)} • ${catText}</span>
+              <h4>${a.title}</h4>
+              <p>${a.summary || ""}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      section.style.display = "block";
+    }
+
+    function showHome(cat) {
+      document.getElementById("articlePageView").style.display = "none";
+      document.getElementById("homeView").style.display = "block";
+      window.history.replaceState(null, "", window.location.pathname);
+
       const heading = document.getElementById("sectionHeading");
       if (cat === "ALL") {
         heading.textContent = "SEMUA BERITA";
         renderGrid(allArticles);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         heading.textContent = cat.toUpperCase();
         renderGrid(allArticles.filter(a => a.category === cat));
+        document.getElementById("semua-berita").scrollIntoView({ behavior: "smooth" });
       }
-      document.getElementById("semua-berita").scrollIntoView({ behavior: "smooth" });
     }
 
-    function filterRegency(reg) {
+    function showHomeRegency(reg) {
+      document.getElementById("articlePageView").style.display = "none";
+      document.getElementById("homeView").style.display = "block";
+      window.history.replaceState(null, "", window.location.pathname);
+
       const heading = document.getElementById("sectionHeading");
       heading.textContent = "KALIMANTAN SELATAN • " + reg.toUpperCase();
       renderGrid(allArticles.filter(a => a.regency === reg));
       document.getElementById("semua-berita").scrollIntoView({ behavior: "smooth" });
     }
 
-    function openModalByIndex(i) {
-      if (allArticles[i]) openModal(allArticles[i]);
+    function openArticleByIndex(i) {
+      if (allArticles[i]) openArticlePage(allArticles[i]);
     }
 
-    function openModal(a) {
-      const img = document.getElementById("modalImg");
+    function openArticlePage(a) {
+      const img = document.getElementById("articleImg");
+      const caption = document.getElementById("articleImgCaption");
       const url = fixImageUrl(a.image);
-      if (url) { img.src = url; img.style.display = "block"; }
-      else { img.style.display = "none"; }
+      if (url) {
+        img.src = url;
+        img.style.display = "block";
+        if (a.image_caption && a.image_caption.trim() !== "") {
+          caption.textContent = "Foto: " + a.image_caption;
+          caption.style.display = "block";
+        } else {
+          caption.style.display = "none";
+        }
+      } else {
+        img.style.display = "none";
+        caption.style.display = "none";
+      }
 
       currentShareUrl = window.location.origin + "/share/" + encodeURIComponent(a.slug) + ".html";
       window.history.replaceState(null, "", "?berita=" + encodeURIComponent(a.slug));
@@ -756,11 +952,16 @@
       document.getElementById("btnCopyLink").textContent = "Salin Link Berita";
 
       const badgeText = a.regency ? `${a.category || "Kalsel"} • ${a.regency}` : (a.category || "BERITA");
-      document.getElementById("modalCategory").textContent = badgeText;
-      document.getElementById("modalTitle").textContent = a.title;
-      document.getElementById("modalMeta").textContent = `${formatDate(a.date)} | ${a.author || "Redaksi Warga Murakata"}`;
-      document.getElementById("modalText").textContent = a.body || a.summary || "";
-      document.getElementById("articleModal").classList.add("active");
+      document.getElementById("articleCategory").textContent = badgeText;
+      document.getElementById("articleTitle").textContent = a.title;
+      document.getElementById("articleMeta").textContent = `${formatDate(a.date)} | ${a.author || "Redaksi Warga Murakata"}`;
+      document.getElementById("articleText").textContent = a.body || a.summary || "";
+
+      renderRelatedNews(a);
+
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("articlePageView").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function copyCurrentLink() {
@@ -770,11 +971,6 @@
           document.getElementById("btnCopyLink").textContent = "Salin Link Berita";
         }, 2500);
       });
-    }
-
-    function closeModal() {
-      document.getElementById("articleModal").classList.remove("active");
-      window.history.replaceState(null, "", window.location.pathname);
     }
 
     function openProfileModal() {
