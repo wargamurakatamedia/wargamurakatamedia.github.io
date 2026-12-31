@@ -54,6 +54,7 @@ collections:
           - "Kota Banjarmasin"
           - "Kota Banjarbaru"
       - { label: "Foto Utama", name: "image", widget: "image", required: false }
+      - { label: "Keterangan / Sumber Foto", name: "image_caption", widget: "string", required: false }
       - { label: "Ringkasan Singkat", name: "summary", widget: "text" }
       - { label: "Isi Berita Lengkap", name: "body", widget: "markdown" }
       - { label: "Penulis / Redaksi", name: "author", widget: "string", default: "Redaksi Warga Murakata" }
